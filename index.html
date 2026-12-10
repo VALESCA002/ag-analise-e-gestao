@@ -1,930 +1,192 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AG Análise e Gestão — Gestão Empresarial, Auditoria Fiscal e Controle de Caixa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-main: #FAF7F4;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F3ECE4;
-    --bg-dark: #1E1916;
-    --ink-primary: #1A1512;
-    --ink-secondary: #4A3F38;
-    --ink-muted: #6E5F54;
-    --accent-bronze: #8A5A36;
-    --accent-bronze-dark: #684124;
-    --accent-gold: #C49A6C;
-    --border-soft: #E5D9CC;
-    --border-strong: #C9B5A0;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-main);
-    color: var(--ink-primary);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, .serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    color: var(--ink-primary);
-    line-height: 1.15;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .container {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* Top bar */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(250, 247, 244, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-soft);
-  }
-
-  .nav-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 76px;
-    gap: 20px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--bg-dark);
-    color: #FAF7F4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: 0.04em;
-    border: 1px solid var(--accent-gold);
-    flex-shrink: 0;
-  }
-
-  .brand-text strong {
-    display: block;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    letter-spacing: 0.01em;
-  }
-
-  .brand-text span {
-    display: block;
-    font-size: 12px;
-    color: var(--ink-secondary);
-  }
-
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-secondary);
-  }
-
-  nav a:hover {
-    color: var(--accent-bronze-dark);
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary {
-    background: var(--bg-dark);
-    color: #FFFFFF;
-    border-color: var(--bg-dark);
-  }
-
-  .btn-primary:hover {
-    background: var(--accent-bronze-dark);
-    border-color: var(--accent-bronze-dark);
-  }
-
-  .btn-outline {
-    background: #FFFFFF;
-    color: var(--ink-primary);
-    border-color: var(--border-strong);
-  }
-
-  .btn-outline:hover {
-    border-color: var(--accent-bronze);
-    color: var(--accent-bronze-dark);
-  }
-
-  /* Hero */
-  .hero {
-    padding: 64px 0 56px;
-    border-bottom: 1px solid var(--border-soft);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.9fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent-bronze-dark);
-    background: var(--bg-soft);
-    padding: 6px 12px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-
-  .hero h1 {
-    font-size: clamp(38px, 5vw, 56px);
-    font-weight: 600;
-    margin-bottom: 18px;
-    color: var(--ink-primary);
-  }
-
-  .hero p.lead {
-    font-size: 17px;
-    color: var(--ink-secondary);
-    margin-bottom: 28px;
-    max-width: 600px;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 28px;
-  }
-
-  .hero-highlights {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .highlight-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-
-  .highlight-box strong {
-    display: block;
-    font-size: 15px;
-    color: var(--ink-primary);
-    margin-bottom: 2px;
-  }
-
-  .highlight-box span {
-    font-size: 12.5px;
-    color: var(--ink-secondary);
-  }
-
-  .hero-card {
-    background: var(--bg-dark);
-    color: #FAF7F4;
-    border-radius: 16px;
-    padding: 32px;
-    border: 1px solid #382E27;
-  }
-
-  .hero-card .kicker {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent-gold);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .hero-card h2 {
-    color: #FFFFFF;
-    font-size: 30px;
-    margin-bottom: 14px;
-  }
-
-  .hero-card p {
-    color: #E5DDD5;
-    font-size: 14.5px;
-    margin-bottom: 20px;
-  }
-
-  .check-list {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .check-list li {
-    font-size: 14px;
-    color: #F5EFE9;
-    padding-left: 22px;
-    position: relative;
-  }
-
-  .check-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--accent-gold);
-    font-weight: 700;
-  }
-
-  /* Sections */
-  section {
-    padding: 72px 0;
-    border-bottom: 1px solid var(--border-soft);
-  }
-
-  .section-head {
-    max-width: 680px;
-    margin-bottom: 40px;
-  }
-
-  .section-head .tag {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--accent-bronze-dark);
-    margin-bottom: 10px;
-  }
-
-  .section-head h2 {
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-
-  .section-head p {
-    color: var(--ink-secondary);
-    font-size: 16px;
-  }
-
-  /* Pillars grid */
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-
-  .pillar-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 28px;
-  }
-
-  .pillar-num {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent-bronze-dark);
-    background: var(--bg-soft);
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-  }
-
-  .pillar-card h3 {
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-
-  .pillar-card p {
-    color: var(--ink-secondary);
-    font-size: 14.5px;
-    margin-bottom: 14px;
-  }
-
-  .pillar-card ul {
-    padding-left: 18px;
-    color: var(--ink-primary);
-    font-size: 14px;
-    display: grid;
-    gap: 6px;
-  }
-
-  /* About / Amanda */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .portrait-frame {
-    background: var(--bg-soft);
-    border: 1px solid var(--border-strong);
-    border-radius: 16px;
-    padding: 24px;
-    text-align: center;
-  }
-
-  .portrait-placeholder {
-    width: 100%;
-    aspect-ratio: 4 / 4.3;
-    border-radius: 12px;
-    background: linear-gradient(155deg, #EADFD2 0%, #D6C3AE 100%);
-    border: 1px dashed var(--accent-bronze);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    color: var(--ink-primary);
-    margin-bottom: 14px;
-  }
-
-  .portrait-placeholder strong {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-    margin-bottom: 6px;
-  }
-
-  .portrait-placeholder span {
-    font-size: 13px;
-    color: var(--ink-secondary);
-    max-width: 260px;
-  }
-
-  .portrait-caption {
-    font-size: 13px;
-    color: var(--ink-secondary);
-  }
-
-  .about-content h2 {
-    font-size: clamp(32px, 4vw, 42px);
-    margin-bottom: 14px;
-  }
-
-  .about-content p {
-    color: var(--ink-secondary);
-    font-size: 15.5px;
-    margin-bottom: 16px;
-  }
-
-  .note-box {
-    background: var(--bg-soft);
-    border-left: 4px solid var(--accent-bronze);
-    padding: 16px 18px;
-    border-radius: 0 10px 10px 0;
-    font-size: 14px;
-    color: var(--ink-primary);
-    margin-top: 18px;
-  }
-
-  /* Plans & Avulsos */
-  .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 32px;
-  }
-
-  .plan-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .plan-card.featured {
-    border-color: var(--accent-bronze);
-    box-shadow: 0 10px 26px rgba(26, 21, 18, 0.06);
-  }
-
-  .plan-badge {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--accent-bronze-dark);
-    background: var(--bg-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-    width: fit-content;
-  }
-
-  .plan-card h3 {
-    font-size: 30px;
-    margin-bottom: 8px;
-  }
-
-  .plan-price {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    margin-bottom: 14px;
-  }
-
-  .plan-price span {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-secondary);
-  }
-
-  .plan-card ul {
-    list-style: none;
-    display: grid;
-    gap: 9px;
-    margin-bottom: 22px;
-    font-size: 14px;
-    color: var(--ink-secondary);
-  }
-
-  .plan-card ul li::before {
-    content: "• ";
-    color: var(--accent-bronze-dark);
-    font-weight: 700;
-  }
-
-  .avulsos-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 28px;
-  }
-
-  .avulsos-box h3 {
-    font-size: 28px;
-    margin-bottom: 6px;
-  }
-
-  .avulsos-box p.sub {
-    font-size: 14px;
-    color: var(--ink-secondary);
-    margin-bottom: 20px;
-  }
-
-  .avulsos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-  }
-
-  .avulso-item {
-    background: var(--bg-main);
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 14px;
-  }
-
-  .avulso-item strong {
-    display: block;
-    font-size: 15px;
-    color: var(--ink-primary);
-  }
-
-  .avulso-item span {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent-bronze-dark);
-    margin-top: 4px;
-  }
-
-  /* Contact */
-  .contact-box {
-    background: var(--bg-dark);
-    color: #FFFFFF;
-    border-radius: 16px;
-    padding: 36px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 32px;
-    align-items: center;
-  }
-
-  .contact-box h2 {
-    color: #FFFFFF;
-    font-size: 36px;
-    margin-bottom: 10px;
-  }
-
-  .contact-box p {
-    color: #E5DDD5;
-    font-size: 15px;
-    margin-bottom: 16px;
-  }
-
-  .contact-meta {
-    font-size: 13.5px;
-    color: #D8CEC4;
-    display: grid;
-    gap: 6px;
-  }
-
-  .form-card {
-    background: #FFFFFF;
-    color: var(--ink-primary);
-    border-radius: 12px;
-    padding: 22px;
-    display: grid;
-    gap: 12px;
-  }
-
-  .form-card label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-primary);
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .form-card input,
-  .form-card select,
-  .form-card textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--ink-primary);
-    background: #FAF7F4;
-  }
-
-  footer {
-    padding: 28px 0;
-    text-align: center;
-    font-size: 13px;
-    color: var(--ink-secondary);
-  }
-
-  @media (max-width: 900px) {
-    nav { display: none; }
-    .hero-grid,
-    .pillars-grid,
-    .about-grid,
-    .plans-grid,
-    .contact-box {
-      grid-template-columns: 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG Análise e Gestão | Gestão Empresarial, Auditoria e MEI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #faf9f6;
+      --ink-black: #111111;
+      --ink-muted: #3d3d3d;
+      --bronze: #a67c37;
+      --bronze-dark: #8b6528;
+      --bronze-soft: rgba(166, 124, 55, 0.10);
+      --border-bronze: rgba(166, 124, 55, 0.35);
+      --border-light: #e5e2dc;
+      --shadow-card: 0 10px 28px rgba(17, 17, 17, 0.05);
     }
-    .hero-highlights {
-      grid-template-columns: 1fr;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-</style>
-</head>
-<body>
 
-<header>
-  <div class="container nav-wrap">
-    <a href="#inicio" class="brand">
-      <div class="brand-mark" aria-label="Logo AG Análise e Gestão">AG</div>
-      <div class="brand-text">
-        <strong>AG Análise e Gestão</strong>
-        <span>Gestão Empresarial • Auditoria • Caixa</span>
-      </div>
-    </a>
-    <nav>
-      <a href="#servicos">O que fazemos</a>
-      <a href="#quem-somos">Quem somos</a>
-      <a href="#planos">Planos e Avulsos</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <a href="https://wa.me/5574999039274" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
-  </div>
-</header>
+    html {
+      scroll-behavior: smooth;
+    }
 
-<main id="inicio">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Organização Fiscal, Financeira e Operacional</span>
-        <h1>Clareza no caixa, auditoria rigorosa e gestão que organiza o dia a dia.</h1>
-        <p class="lead">
-          A <strong>AG Análise e Gestão</strong> apoia empresas, depósitos, marmorarias, transportadoras e empreendedores com gestão empresarial, auditoria fiscal e declaratória, controle de entrada e saída de caixa e regularização cadastral e operacional.
-        </p>
-        <div class="hero-actions">
-          <a href="#planos" class="btn btn-primary">Ver Planos e Valores</a>
-          <a href="#contato" class="btn btn-outline">Falar com a AG</a>
-        </div>
-        <div class="hero-highlights">
-          <div class="highlight-box">
-            <strong>Auditoria Fiscal</strong>
-            <span>Conferência de pendências, guias e obrigações</span>
-          </div>
-          <div class="highlight-box">
-            <strong>Controle de Caixa</strong>
-            <span>Entradas, saídas, previsibilidade e rotina</span>
-          </div>
-          <div class="highlight-box">
-            <strong>Apoio Operacional</strong>
-            <span>Cadastros, frotas/RNTRC e rotinas do negócio</span>
-          </div>
-        </div>
-      </div>
+    body {
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-      <aside class="hero-card">
-        <div class="kicker">Como atuamos</div>
-        <h2>Diagnóstico claro antes de tomar decisão</h2>
-        <p>
-          Muitos negócios acumulam pendências ou perdem margem por falta de conferência e registro organizado. Mapeamos o cenário atual com transparência para resolver o que está travado e estruturar a rotina.
-        </p>
-        <ul class="check-list">
-          <li>Levantamento de pendências fiscais e conferência de guias/saldos</li>
-          <li>Controle de entradas, saídas e movimentação financeira</li>
-          <li>Apoio cadastral, documentos e alinhamento operacional</li>
-          <li>Atendimento direto, objetivo e sem enrolação</li>
-        </ul>
-        <a href="#contato" class="btn btn-outline" style="width:100%;">Solicitar Atendimento</a>
-      </aside>
-    </div>
-  </section>
+    h1, h2, h3, .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink-black);
+      font-weight: 700;
+      line-height: 1.18;
+    }
 
-  <section id="servicos">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag">O que a AG faz</span>
-        <h2>Soluções práticas para manter a empresa em ordem</h2>
-        <p>
-          Estruturamos o atendimento em frentes claras para que você saiba exatamente o que está sendo conferido, organizado ou emitido.
-        </p>
-      </div>
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <span class="pillar-num">01 • GESTÃO EMPRESARIAL</span>
-          <h3>Organização e Rotina do Negócio</h3>
-          <p>
-            Acompanhamento prático para estruturar processos, separar o que é da empresa do que é pessoal e dar visibilidade à operação.
-          </p>
-          <ul>
-            <li>Organização de rotinas administrativas e financeiras</li>
-            <li>Apoio à tomada de decisão com dados claros</li>
-            <li>Estruturação de processos para empresas em crescimento</li>
-          </ul>
-        </article>
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-        <article class="pillar-card">
-          <span class="pillar-num">02 • AUDITORIA FISCAL</span>
-          <h3>Conferência de Pendências e Obrigações</h3>
-          <p>
-            Levantamento detalhado para identificar omissões, divergências, guias pagas ou em aberto e pontos que travam certidões.
-          </p>
-          <ul>
-            <li>Verificação de declarações e obrigações declaratórias</li>
-            <li>Cruzamento de saldos apurados com comprovantes de pagamento</li>
-            <li>Orientação clara sobre o que exige regularização imediata</li>
-          </ul>
-        </article>
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
 
-        <article class="pillar-card">
-          <span class="pillar-num">03 • CONTROLE DE CAIXA</span>
-          <h3>Entradas, Saídas e Fluxo Financeiro</h3>
-          <p>
-            Controle rigoroso do dinheiro que entra e do que sai para evitar surpresas no fim do mês e proteger a saúde do caixa.
-          </p>
-          <ul>
-            <li>Registro e conciliação de entradas e saídas</li>
-            <li>Acompanhamento de contas a pagar, receber e despesas fixas</li>
-            <li>Visão objetiva do saldo real e da necessidade de caixa</li>
-          </ul>
-        </article>
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        <article class="pillar-card">
-          <span class="pillar-num">04 • REGULARIZAÇÃO E OPERAÇÃO</span>
-          <h3>Cadastros, Documentos e Apoio Operacional</h3>
-          <p>
-            Suporte em etapas cadastrais e operacionais do dia a dia, incluindo alinhamento documental, vínculos e rotinas de transporte/faturamento.
-          </p>
-          <ul>
-            <li>Conferência documental e organização de cadastros</li>
-            <li>Apoio em rotinas de frota/RNTRC e emissão de documentos</li>
-            <li>Tributos, taxas de órgãos e cartórios pagos à parte pelo cliente</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-bronze);
+    }
 
-  <section id="quem-somos">
-    <div class="container about-grid">
-      <div class="portrait-frame">
-        <div class="portrait-placeholder">
-          <strong>Amanda Gomes de Castro</strong>
-          <span>Espaço reservado para a foto oficial da fundadora da AG Análise e Gestão.</span>
-        </div>
-        <div class="portrait-caption">
-          Amanda Gomes de Castro — Fundadora da AG Análise e Gestão
-        </div>
-      </div>
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 78px;
+      padding: 10px 0;
+    }
 
-      <div class="about-content">
-        <span class="tag">Quem somos</span>
-        <h2>Atendimento próximo, direto e focado em resolver</h2>
-        <p>
-          A <strong>AG Análise e Gestão</strong> nasceu com o propósito de traduzir números, pendências e rotinas empresariais em ações simples e objetivas para quem toca o negócio todos os dias.
-        </p>
-        <p>
-          Sob a condução de <strong>Amanda Gomes de Castro</strong>, trabalhamos com linguagem acessível, foco no que realmente importa para a operação e transparência em cada etapa — desde a auditoria inicial até o acompanhamento contínuo ou serviços pontuais.
-        </p>
-        <div class="note-box">
-          <strong>Transparência sobre taxas e tributos:</strong> os honorários de serviço referem-se à análise, organização, gestão ou emissão combinada. Impostos, guias, multas, taxas de órgãos públicos, cartórios, Detran ou certificados digitais são sempre de responsabilidade do cliente.
-        </div>
-      </div>
-    </div>
-  </section>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-  <section id="planos">
-    <div class="container">
-      <div class="section-head">
-        <span class="tag">Planos e Serviços Avulsos</span>
-        <h2>Formatos claros para cada tamanho de operação</h2>
-        <p>
-          Escolha um acompanhamento mensal conforme o porte do seu negócio ou contrate demandas pontuais quando precisar.
-        </p>
-      </div>
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border: 1.5px solid var(--bronze);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--bronze-dark);
+      background-color: var(--bg-white);
+    }
 
-      <div class="plans-grid">
-        <div class="plan-card">
-          <div>
-            <span class="plan-badge">MEI</span>
-            <h3>Plano MEI</h3>
-            <div class="plan-price">R$ 150,00 <span>/ mês</span></div>
-            <ul>
-              <li>Acompanhamento mensal e organização básica</li>
-              <li>Conferência de rotinas e orientações do dia a dia</li>
-              <li>Suporte direto via canal de atendimento</li>
-            </ul>
-          </div>
-          <a href="#contato" class="btn btn-outline">Contratar MEI</a>
-        </div>
+    .brand-title {
+      font-size: 1.45rem;
+      display: block;
+    }
 
-        <div class="plan-card featured">
-          <div>
-            <span class="plan-badge">ME • SIMPLES NACIONAL</span>
-            <h3>Plano ME</h3>
-            <div class="plan-price">R$ 350,00 <span>/ mês</span></div>
-            <ul>
-              <li>Gestão e conferência mensal para empresas ME</li>
-              <li>Acompanhamento de movimentação, caixa e rotinas</li>
-              <li>Mais organização para evitar pendências e atrasos</li>
-            </ul>
-          </div>
-          <a href="#contato" class="btn btn-primary">Contratar ME</a>
-        </div>
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
 
-        <div class="plan-card">
-          <div>
-            <span class="plan-badge">EPP</span>
-            <h3>Plano EPP</h3>
-            <div class="plan-price">A partir de R$ 550,00 <span>/ mês</span></div>
-            <ul>
-              <li>Estruturação e acompanhamento para operações maiores</li>
-              <li>Análise de caixa, controles e rotinas operacionais</li>
-              <li>Escopo ajustado conforme volume e complexidade</li>
-            </ul>
-          </div>
-          <a href="#contato" class="btn btn-outline">Solicitar Proposta EPP</a>
-        </div>
-      </div>
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
 
-      <div class="avulsos-box">
-        <h3>Serviços Avulsos</h3>
-        <p class="sub">Para emissões ou demandas pontuais, sem necessidade de plano mensal fixo.</p>
-        <div class="avulsos-grid">
-          <div class="avulso-item">
-            <strong>NF-e / NFS-e</strong>
-            <span>R$ 30,00</span>
-          </div>
-          <div class="avulso-item">
-            <strong>MDF-e / CT-e / CIOT</strong>
-            <span>R$ 30,00</span>
-          </div>
-          <div class="avulso-item">
-            <strong>Guia DAS (MEI)</strong>
-            <span>R$ 60,00</span>
-          </div>
-          <div class="avulso-item">
-            <strong>Guia DAE</strong>
-            <span>R$ 40,00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-black);
+      transition: color 0.2s ease;
+    }
 
-  <section id="contato" style="border-bottom:none;">
-    <div class="container contact-box">
-      <div>
-        <span class="tag" style="color:var(--accent-gold);">Atendimento</span>
-        <h2>Vamos organizar o seu negócio?</h2>
-        <p>
-          Envie uma mensagem com o seu perfil ou o que você precisa resolver agora. O atendimento segue direto para o WhatsApp da AG Análise e Gestão.
-        </p>
-        <div class="contact-meta">
-          <div><strong>Responsável:</strong> Amanda Gomes de Castro</div>
-          <div><strong>WhatsApp:</strong> (74) 99903-9274</div>
-          <div><strong>Domínio:</strong> configurado no Registro.br</div>
-        </div>
-      </div>
+    nav a:hover {
+      color: var(--bronze-dark);
+    }
 
-      <form class="form-card" id="waForm">
-        <div>
-          <label for="nome">Seu nome ou nome da empresa</label>
-          <input id="nome" type="text" placeholder="Ex.: João / Marmoraria Central" required>
-        </div>
-        <div>
-          <label for="assunto">O que você precisa?</label>
-          <select id="assunto">
-            <option value="Auditoria fiscal e regularização">Auditoria fiscal e regularização</option>
-            <option value="Controle de caixa e gestão empresarial">Controle de caixa e gestão empresarial</option>
-            <option value="Plano MEI (R$ 150,00/mês)">Plano MEI (R$ 150,00/mês)</option>
-            <option value="Plano ME (R$ 350,00/mês)">Plano ME (R$ 350,00/mês)</option>
-            <option value="Plano EPP (a partir de R$ 550,00/mês)">Plano EPP (a partir de R$ 550,00/mês)</option>
-            <option value="Serviço avulso (NF-e, MDF-e, CT-e, DAS, DAE)">Serviço avulso (NF-e, MDF-e, CT-e, DAS, DAE)</option>
-          </select>
-        </div>
-        <div>
-          <label for="mensagem">Detalhes (opcional)</label>
-          <textarea id="mensagem" rows="3" placeholder="Conte brevemente sua necessidade..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Enviar para o WhatsApp</button>
-      </form>
-    </div>
-  </section>
-</main>
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-<footer>
-  <div class="container">
-    AG Análise e Gestão — Gestão Empresarial, Auditoria Fiscal e Controle de Caixa.
-  </div>
-</footer>
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid var(--bronze);
+    }
 
-<script>
-  document.getElementById('waForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const nome = document.getElementById('nome').value.trim();
-    const assunto = document.getElementById('assunto').value;
-    const msg = document.getElementById('mensagem').value.trim();
-    const texto = `Olá, Amanda! Sou ${nome}. Gostaria de falar sobre: ${assunto}.${msg ? ' Detalhes: ' + msg : ''}`;
-    const url = `https://wa.me/5574999039274?text=${encodeURIComponent(texto)}`;
-    window.open(url, '_blank', 'noopener');
-  });
-</script>
-</body>
-</html>
+    .btn-primary {
+      background-color: var(--bronze);
+      color: var(--bg-white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bronze-dark);
+      border-color: var(--bronze-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      border-color: var(--border-bronze);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bronze);
+      background-color: var(--bronze-soft);
+    }
+
+    /* Secções */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 7
