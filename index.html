@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AG Análise e Gestão | Gestão Empresarial, Auditoria e Regularização</title>
+  <title>AG Análise e Gestão | Jacobina BA — Gestão, Diagnóstico 360 e Regularização</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -88,6 +88,7 @@
       display: flex;
       align-items: baseline;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-name {
@@ -148,7 +149,7 @@
     .section-sub {
       font-size: 1rem;
       color: var(--ink-body);
-      max-width: 660px;
+      max-width: 680px;
       margin-bottom: 40px;
     }
 
@@ -286,6 +287,44 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
+    }
+
+    .diag-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .diag-banner h3 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .diag-banner p {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    .diag-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.89rem;
+      color: var(--ink-dark);
+    }
+
+    .diag-points li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .card {
@@ -512,7 +551,8 @@
     @media (max-width: 900px) {
       .hero-grid,
       .grid-3,
-      .split-2 {
+      .split-2,
+      .diag-banner {
         grid-template-columns: 1fr;
       }
 
@@ -545,7 +585,7 @@
     <div class="container nav-row">
       <a href="#topo" class="brand">
         <span class="brand-name">AG Análise e Gestão</span>
-        <span class="brand-tag">Gestão &bull; Auditoria &bull; Regularização</span>
+        <span class="brand-tag">Jacobina &bull; BA</span>
       </a>
       <nav aria-label="Navegação">
         <a href="#atuacao">Atuação</a>
@@ -560,11 +600,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Clareza operacional e financeira</span>
+          <span class="eyebrow">Jacobina, BA &bull; Clareza operacional e financeira</span>
           <h1>Gestão, auditoria e regularização com <em>precisão no dia a dia</em>.</h1>
           <p>
-            Acompanhamos empresas, negócios em expansão, MEI Caminhoneiro e demandas de regularização
-            com leitura objetiva de números, organização cadastral e conferência de rotina.
+            Em Jacobina — BA, acompanhamos empresas, negócios em expansão, MEI Caminhoneiro e
+            demandas de regularização com leitura objetiva de números, análise de fluxo de caixa,
+            organização cadastral e conferência de rotina.
           </p>
           <div class="hero-cta">
             <a href="#solicitar" class="btn btn-primary">Enviar solicitação no WhatsApp</a>
@@ -598,16 +639,33 @@
         <span class="eyebrow">Frentes de atuação</span>
         <h2 class="section-title">Onde atuamos com foco</h2>
         <p class="section-sub">
-          Organização de processos, correção de pendências e acompanhamento contínuo sem excesso de ruído.
+          Organização de processos, correção de pendências e acompanhamento contínuo em Jacobina, BA e região.
         </p>
+
+        <div class="diag-banner">
+          <div>
+            <span class="eyebrow">Avaliação abrangente</span>
+            <h3>Diagnóstico 360</h3>
+            <p>
+              Análise completa de tudo o que a empresa está passando no momento — da gestão financeira
+              à gestão comercial — ouvindo de perto as dores do cliente para apresentar estratégias
+              resolutivas e aplicáveis.
+            </p>
+          </div>
+          <ul class="diag-points">
+            <li>Visão integrada da gestão financeira à gestão comercial</li>
+            <li>Leitura real das dores e gargalos atuais do negócio</li>
+            <li>Estratégias resolutivas direcionadas à prática</li>
+          </ul>
+        </div>
 
         <div class="grid-3">
           <article class="card">
             <div class="card-top-bar"></div>
             <h3>Gestão e Auditoria</h3>
             <p>
-              Análise de caixa, conferência de lançamentos e revisão de rotinas internas para apoiar
-              decisões seguras em empresas ME e EPP.
+              Análise de fluxo de caixa, conferência de lançamentos e revisão de rotinas internas para
+              apoiar decisões seguras em empresas ME e EPP.
             </p>
           </article>
 
@@ -664,7 +722,7 @@
               <div class="price">R$ 350,00 <span>/ mês</span></div>
               <div class="plan-note">Rotina e conferência mensal para ME.</div>
               <p>
-                Acompanhamento contínuo de movimentação, conferência de caixa e prevenção de pendências
+                Acompanhamento contínuo de movimentação, conferência de rotina e prevenção de pendências
                 no dia a dia da empresa.
               </p>
             </div>
@@ -680,8 +738,8 @@
               <div class="price">A partir de R$ 550,00 <span>/ mês</span></div>
               <div class="plan-note">Escopo ajustado ao volume da operação.</div>
               <p>
-                Análise gerencial, auditoria de processos e suporte contínuo para operações com maior
-                volume e complexidade.
+                Análise de fluxo de caixa, auditoria de processos e suporte contínuo para operações
+                com maior volume e complexidade.
               </p>
             </div>
             <a href="#solicitar" data-servico="Plano EPP (a partir de R$ 550,00/mês)" class="btn btn-ghost selecionar-servico">
@@ -711,13 +769,14 @@
         </div>
 
         <div class="about-box">
-          <img src="amanda-ag.png" alt="Amanda, responsável pela AG Análise e Gestão" />
+          <img src="amanda-ag.png" alt="Amanda, responsável pela AG Análise e Gestão em Jacobina, BA" />
           <div>
-            <span class="eyebrow">Condução</span>
+            <span class="eyebrow">Condução &bull; Jacobina, BA</span>
             <h3>Amanda</h3>
             <p>
-              Atendimento direto, sem rodeios e atento aos detalhes que afetam a regularidade e a
-              clareza financeira do negócio — seja em planos mensais, regularizações ou guias avulsas.
+              Atendimento direto em Jacobina — BA, sem rodeios e atento aos detalhes que afetam a
+              regularidade, a análise de fluxo de caixa e a clareza do negócio — seja em planos
+              mensais, Diagnóstico 360, regularizações ou guias avulsas.
             </p>
           </div>
         </div>
@@ -726,7 +785,7 @@
 
     <section id="solicitar">
       <div class="container">
-        <span class="eyebrow">Atendimento direto</span>
+        <span class="eyebrow">Atendimento direto &bull; Jacobina, BA</span>
         <h2 class="section-title">Envie sua solicitação para o WhatsApp</h2>
         <p class="section-sub">
           Informe o tipo de serviço ou especifique se precisa de <strong>guias avulsas</strong>. A mensagem
@@ -744,13 +803,14 @@
               <label for="tipo-atendimento">Tipo de serviço ou guias avulsas</label>
               <select id="tipo-atendimento" name="tipo-atendimento" required>
                 <option value="Guias avulsas (especificar abaixo)">Guias avulsas (especificar abaixo)</option>
+                <option value="Diagnóstico 360 (financeiro, comercial e estratégias resolutivas)">Diagnóstico 360 (financeiro, comercial e estratégias resolutivas)</option>
                 <option value="NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)">NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)</option>
                 <option value="Plano MEI (R$ 250,00/mês + DAS à parte)">Plano MEI — R$ 250,00/mês (DAS à parte)</option>
                 <option value="Plano ME (R$ 350,00/mês)">Plano ME — R$ 350,00/mês</option>
                 <option value="Plano EPP (a partir de R$ 550,00/mês)">Plano EPP — A partir de R$ 550,00/mês</option>
                 <option value="Regularização cadastral / pendências">Regularização cadastral / pendências</option>
                 <option value="MEI Caminhoneiro e conferência de carregamento">MEI Caminhoneiro e conferência de carregamento</option>
-                <option value="Gestão empresarial e auditoria">Gestão empresarial e auditoria</option>
+                <option value="Gestão empresarial, fluxo de caixa e auditoria">Gestão empresarial, fluxo de caixa e auditoria</option>
               </select>
             </div>
 
@@ -759,14 +819,14 @@
               <textarea
                 id="detalhes-guias"
                 name="detalhes-guias"
-                placeholder="Ex.: Preciso de emissão/encerramento de MDF-e, CIOT, CT-e, NF-e, NFS-e ou DAE / guias avulsas / regularização."
+                placeholder="Ex.: Preciso de Diagnóstico 360 / emissão ou encerramento de MDF-e, CIOT, CT-e, NF-e, NFS-e ou DAE / guias avulsas / regularização."
                 required
               ></textarea>
             </div>
           </div>
 
           <div class="form-footer">
-            <span class="form-hint">Envia direto para WhatsApp (74) 99903-9274</span>
+            <span class="form-hint">Jacobina, BA &bull; Envia direto para WhatsApp (74) 99903-9274</span>
             <button type="submit" class="btn btn-primary">Abrir no WhatsApp</button>
           </div>
         </form>
@@ -776,7 +836,7 @@
 
   <footer>
     <div class="container">
-      AG Análise e Gestão &bull; WhatsApp (74) 99903-9274 &bull; @ag_analise_gestao
+      AG Análise e Gestão &bull; Jacobina, BA &bull; WhatsApp (74) 99903-9274 &bull; @ag_analise_gestao
     </div>
   </footer>
 
@@ -806,7 +866,7 @@
         const detalhes = document.getElementById('detalhes-guias').value.trim();
 
         const linhas = [
-          'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão.',
+          'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão (Jacobina, BA).',
           nome ? 'Nome: ' + nome : '',
           'Solicitação: ' + servico,
           detalhes ? 'Detalhes / Guias avulsas / Documentos: ' + detalhes : ''
