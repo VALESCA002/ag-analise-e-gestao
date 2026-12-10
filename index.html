@@ -243,7 +243,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 4px 4px 2px;
+      padding: 4px 4px 10px;
+      border-bottom: 1px solid var(--line);
     }
 
     .hero-media-caption strong {
@@ -255,6 +256,29 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent-warm);
+    }
+
+    .doc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+    }
+
+    .doc-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .doc-chip strong {
+      color: var(--accent);
+      font-weight: 700;
     }
 
     /* Grade de especialidades */
@@ -557,6 +581,14 @@
             <strong>Conferência de carregamento e registros</strong>
             <span>Checklist prático</span>
           </div>
+          <div class="doc-chips" aria-label="Guias e documentos de despacho e carga">
+            <span class="doc-chip"><strong>NF-e</strong></span>
+            <span class="doc-chip"><strong>NFS-e</strong></span>
+            <span class="doc-chip"><strong>CIOT</strong></span>
+            <span class="doc-chip"><strong>CT-e</strong></span>
+            <span class="doc-chip"><strong>DAE</strong></span>
+            <span class="doc-chip"><strong>MDF-e</strong> emissão e encerramento</span>
+          </div>
         </div>
       </div>
     </section>
@@ -712,6 +744,7 @@
               <label for="tipo-atendimento">Tipo de serviço ou guias avulsas</label>
               <select id="tipo-atendimento" name="tipo-atendimento" required>
                 <option value="Guias avulsas (especificar abaixo)">Guias avulsas (especificar abaixo)</option>
+                <option value="NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)">NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)</option>
                 <option value="Plano MEI (R$ 250,00/mês + DAS à parte)">Plano MEI — R$ 250,00/mês (DAS à parte)</option>
                 <option value="Plano ME (R$ 350,00/mês)">Plano ME — R$ 350,00/mês</option>
                 <option value="Plano EPP (a partir de R$ 550,00/mês)">Plano EPP — A partir de R$ 550,00/mês</option>
@@ -726,7 +759,7 @@
               <textarea
                 id="detalhes-guias"
                 name="detalhes-guias"
-                placeholder="Ex.: Preciso de guias avulsas referentes a... / Quero regularizar... / Tenho RG, CPF, CNPJ e comprovantes."
+                placeholder="Ex.: Preciso de emissão/encerramento de MDF-e, CIOT, CT-e, NF-e, NFS-e ou DAE / guias avulsas / regularização."
                 required
               ></textarea>
             </div>
