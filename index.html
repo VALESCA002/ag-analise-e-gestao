@@ -1,25 +1,26 @@
-HTML
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AG Análise e Gestão | Gestão Empresarial, Auditoria e MEI</title>
+  <title>AG Análise e Gestão | Gestão Empresarial, Auditoria e Regularização</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-soft: #faf9f6;
-      --ink-black: #111111;
-      --ink-muted: #3d3d3d;
-      --bronze: #a67c37;
-      --bronze-dark: #8b6528;
-      --bronze-soft: rgba(166, 124, 55, 0.10);
-      --border-bronze: rgba(166, 124, 55, 0.35);
-      --border-light: #e5e2dc;
-      --shadow-card: 0 10px 28px rgba(17, 17, 17, 0.05);
+      --bg-page: #f7f8fa;
+      --bg-card: #ffffff;
+      --bg-tint: #eef4f2;
+      --ink-dark: #14181f;
+      --ink-body: #3f4754;
+      --accent: #0f5c4c;
+      --accent-hover: #0a4438;
+      --accent-warm: #c48a28;
+      --accent-soft: rgba(15, 92, 76, 0.09);
+      --line: #e2e6ec;
+      --line-accent: rgba(15, 92, 76, 0.24);
+      --shadow: 0 12px 32px rgba(20, 24, 31, 0.06);
     }
 
     * {
@@ -33,18 +34,19 @@ HTML
     }
 
     body {
-      background-color: var(--bg-white);
-      color: var(--ink-black);
+      background-color: var(--bg-page);
+      color: var(--ink-dark);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--ink-black);
-      font-weight: 700;
-      line-height: 1.18;
+    h1, h2, h3, .brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--ink-dark);
     }
 
     a {
@@ -57,166 +59,137 @@ HTML
       display: block;
     }
 
-    .icon-svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      display: block;
-    }
-
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Cabeçalho */
+    /* Cabeçalho limpo */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background-color: var(--bg-white);
-      border-bottom: 1px solid var(--border-bronze);
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-wrap {
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      min-height: 78px;
-      padding: 10px 0;
+      gap: 24px;
+      min-height: 74px;
     }
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: baseline;
+      gap: 10px;
     }
 
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border: 1.5px solid var(--bronze);
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: 'Cormorant Garamond', serif;
+    .brand-name {
       font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--bronze-dark);
-      background-color: var(--bg-white);
+      font-weight: 600;
     }
 
-    .brand-title {
-      font-size: 1.45rem;
-      display: block;
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.02em;
+    .brand-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 26px;
       flex-wrap: wrap;
     }
 
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: var(--ink-black);
+      color: var(--ink-body);
       transition: color 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--bronze-dark);
+      color: var(--accent);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    /* Seções */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--ink-body);
+      max-width: 660px;
+      margin-bottom: 40px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
+      padding: 12px 22px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      border: 1.5px solid var(--accent);
       transition: all 0.2s ease;
-      border: 1.5px solid var(--bronze);
     }
 
     .btn-primary {
-      background-color: var(--bronze);
-      color: var(--bg-white);
+      background-color: var(--accent);
+      color: #ffffff;
     }
 
     .btn-primary:hover {
-      background-color: var(--bronze-dark);
-      border-color: var(--bronze-dark);
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    .btn-outline {
-      background-color: var(--bg-white);
-      color: var(--ink-black);
-      border-color: var(--border-bronze);
+    .btn-ghost {
+      background-color: var(--bg-card);
+      color: var(--ink-dark);
+      border-color: var(--line);
     }
 
-    .btn-outline:hover {
-      border-color: var(--bronze);
-      background-color: var(--bronze-soft);
-    }
-
-    /* Secções */
-    section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--bronze-dark);
-      border: 1px solid var(--border-bronze);
-      background-color: var(--bronze-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      margin-bottom: 14px;
-    }
-
-    .section-lead {
-      font-size: 1.02rem;
-      color: var(--ink-muted);
-      max-width: 720px;
-      margin-bottom: 38px;
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Hero */
     .hero {
       padding: 68px 0;
-      background-color: var(--bg-white);
+      background: linear-gradient(135deg, #ffffff 0%, var(--bg-tint) 100%);
     }
 
     .hero-grid {
@@ -227,486 +200,401 @@ HTML
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+      font-size: clamp(2.3rem, 4.2vw, 3.35rem);
       margin-bottom: 18px;
     }
 
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
     .hero p {
-      font-size: 1.04rem;
-      color: var(--ink-muted);
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
+      font-size: 1.02rem;
+      color: var(--ink-body);
       margin-bottom: 28px;
+      max-width: 560px;
     }
 
-    .hero-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .highlight-box {
-      border: 1px solid var(--border-bronze);
-      border-radius: 10px;
+    .hero-media {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 14px;
-      background-color: var(--bg-white);
+      box-shadow: var(--shadow);
     }
 
-    .highlight-box strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--ink-black);
-      margin-bottom: 4px;
-    }
-
-    .highlight-box span {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
-
-    .visual-card {
-      border: 1.5px solid var(--border-bronze);
-      border-radius: 16px;
-      padding: 16px;
-      background-color: var(--bg-white);
-      box-shadow: var(--shadow-card);
-    }
-
-    .visual-card img {
+    .hero-media img {
       width: 100%;
-      height: 360px;
+      height: 350px;
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
 
-    .visual-caption strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--ink-black);
-      margin-bottom: 4px;
+    .hero-media-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 4px 2px;
     }
 
-    .visual-caption p {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin: 0;
+    .hero-media-caption strong {
+      font-size: 0.92rem;
+      color: var(--ink-dark);
     }
 
-    /* Serviços e MEI Caminhoneiro */
+    .hero-media-caption span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-warm);
+    }
+
+    /* Grade de especialidades */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-top: 3px solid var(--bronze);
-      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 26px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top-bar {
+      width: 36px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .card-top-bar.warm {
+      background-color: var(--accent-warm);
     }
 
     .card h3 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       margin-bottom: 10px;
     }
 
     .card p {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-
-    .card ul {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: var(--ink-black);
-    }
-
-    .card ul li::before {
-      content: "• ";
-      color: var(--bronze-dark);
-      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--ink-body);
     }
 
     /* Planos */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
     .plan-card {
-      background-color: var(--bg-white);
-      border: 1.5px solid var(--border-light);
-      border-radius: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow);
     }
 
-    .plan-card.featured {
-      border-color: var(--bronze);
-      border-width: 2px;
+    .plan-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px rgba(15, 92, 76, 0.11);
     }
 
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.76rem;
+    .plan-label {
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--bronze-dark);
-      background-color: var(--bronze-soft);
-      border: 1px solid var(--border-bronze);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
     }
 
     .plan-card h3 {
-      font-size: 1.75rem;
-      margin-bottom: 8px;
-    }
-
-    .price {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--ink-black);
-      margin: 10px 0 6px;
-    }
-
-    .price span {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-
-    .price-note {
-      font-size: 0.85rem;
-      color: var(--bronze-dark);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .plan-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 24px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    .plan-list li::before {
-      content: "• ";
-      color: var(--bronze-dark);
-      font-weight: 700;
-    }
-
-    /* Quem Somos / Amanda */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .about-photo {
-      border: 1.5px solid var(--border-bronze);
-      border-radius: 16px;
-      padding: 12px;
-      background-color: var(--bg-white);
-      box-shadow: var(--shadow-card);
-    }
-
-    .about-photo img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 12px;
-    }
-
-    .about-content p {
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-      font-size: 0.98rem;
-    }
-
-    .about-pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin: 22px 0 26px;
-    }
-
-    .pillar {
-      border: 1px solid var(--border-bronze);
-      border-radius: 10px;
-      padding: 14px;
-      background-color: var(--bg-soft);
-    }
-
-    .pillar strong {
-      display: block;
-      color: var(--ink-black);
-      font-size: 0.94rem;
-      margin-bottom: 4px;
-    }
-
-    .pillar span {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-
-    /* Contato */
-    .contact-box {
-      border: 1.5px solid var(--border-bronze);
-      border-radius: 16px;
-      padding: 36px;
-      background-color: var(--bg-white);
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .contact-box p {
-      color: var(--ink-muted);
-      max-width: 600px;
-      margin-top: 8px;
-    }
-
-    .contact-channels {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .channel-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1.5px solid var(--border-bronze);
-      background-color: var(--bg-white);
-      color: var(--ink-black);
-      transition: all 0.2s ease;
-    }
-
-    .channel-link:hover {
-      border-color: var(--bronze);
-      background-color: var(--bronze-soft);
-    }
-
-    .channel-link.primary {
-      background-color: var(--bronze);
-      border-color: var(--bronze);
-      color: var(--bg-white);
-    }
-
-    .channel-link.primary:hover {
-      background-color: var(--bronze-dark);
-      border-color: var(--bronze-dark);
-    }
-
-    footer {
-      padding: 28px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      background-color: var(--bg-white);
-    }
-
-    .footer-social {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      font-size: 1.55rem;
       margin-bottom: 10px;
     }
 
-    .footer-social a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-black);
+    .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-body);
+    }
+
+    .plan-note {
+      font-size: 0.84rem;
       font-weight: 600;
+      color: var(--accent-warm);
+      margin-bottom: 16px;
     }
 
-    .footer-social a:hover {
-      color: var(--bronze-dark);
+    .plan-card p {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+      margin-bottom: 22px;
     }
 
-    @media (max-width: 920px) {
+    /* Documentação + Quem conduz */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .doc-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .doc-list li {
+      padding: 10px 14px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.91rem;
+      color: var(--ink-dark);
+    }
+
+    .about-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .about-box img {
+      width: 140px;
+      height: 175px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .about-box h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .about-box p {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+    }
+
+    /* Formulário direto para WhatsApp */
+    .form-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      max-width: 780px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink-dark);
+      background-color: var(--bg-page);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-hint {
+      font-size: 0.82rem;
+      color: var(--ink-body);
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      background-color: var(--bg-card);
+    }
+
+    @media (max-width: 900px) {
       .hero-grid,
-      .about-grid,
       .grid-3,
-      .pricing-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-highlights,
-      .about-pillars {
+      .split-2 {
         grid-template-columns: 1fr;
       }
 
       nav {
-        display: none;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box img {
+        width: 100%;
+        height: 240px;
+      }
+
+      .nav-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Ícone SVG do Instagram -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </symbol>
-  </svg>
-
   <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-mark">AG</span>
-        <span>
-          <span class="brand-title">AG Análise e Gestão</span>
-          <span class="brand-sub">Gestão Empresarial • Auditoria • Regularização &amp; MEI</span>
-        </span>
+    <div class="container nav-row">
+      <a href="#topo" class="brand">
+        <span class="brand-name">AG Análise e Gestão</span>
+        <span class="brand-tag">Gestão &bull; Auditoria &bull; Regularização</span>
       </a>
-
-      <nav>
-        <a href="#servicos">O que fazemos</a>
-        <a href="#amanda">Quem somos</a>
-        <a href="#planos">Planos e Avulsos</a>
-        <a href="#contato">Contato</a>
+      <nav aria-label="Navegação">
+        <a href="#atuacao">Atuação</a>
+        <a href="#planos">Planos</a>
+        <a href="#documentos">Documentos</a>
+        <a href="#solicitar">Solicitar</a>
       </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-outline" href="https://www.instagram.com/ag_analise_gestao/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @ag_analise_gestao">
-          <svg class="icon-svg"><use href="#icon-instagram" /></svg>
-          <span>@ag_analise_gestao</span>
-        </a>
-        <a class="btn btn-primary" href="https://wa.me/5574999039274" target="_blank" rel="noopener noreferrer">
-          WhatsApp
-        </a>
-      </div>
     </div>
   </header>
 
-  <main>
+  <main id="topo">
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="section-tag">Atendimento claro e direto</span>
-          <h1>Organização empresarial, regularização e suporte para o seu negócio</h1>
+          <span class="eyebrow">Clareza operacional e financeira</span>
+          <h1>Gestão, auditoria e regularização com <em>precisão no dia a dia</em>.</h1>
           <p>
-            Na AG Análise e Gestão, cuidamos da rotina financeira, da regularização de pendências,
-            da gestão de caixa e do acompanhamento de MEI — incluindo apoio dedicado ao
-            <strong>MEI Caminhoneiro</strong> e rotinas de conferência de carregamentos.
+            Acompanhamos empresas, negócios em expansão, MEI Caminhoneiro e demandas de regularização
+            com leitura objetiva de números, organização cadastral e conferência de rotina.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#planos">Ver planos e valores</a>
-            <a class="btn btn-outline" href="#servicos">Conhecer serviços</a>
-          </div>
-          <div class="hero-highlights">
-            <div class="highlight-box">
-              <strong>MEI e Caminhoneiro</strong>
-              <span>Acompanhamento mensal, DAS e rotinas da estrada.</span>
-            </div>
-            <div class="highlight-box">
-              <strong>Regularização</strong>
-              <span>Organização documental e correção de pendências.</span>
-            </div>
-            <div class="highlight-box">
-              <strong>Auditoria e Caixa</strong>
-              <span>Conferência de números para decisões seguras.</span>
-            </div>
+          <div class="hero-cta">
+            <a href="#solicitar" class="btn btn-primary">Enviar solicitação no WhatsApp</a>
+            <a href="#planos" class="btn btn-ghost">Ver planos</a>
           </div>
         </div>
 
-        <div class="visual-card">
-          <img src="prancheta-carregamento.jpeg" alt="Prancheta com checklist de carregamento e conferência documental em ambiente claro" />
-          <div class="visual-caption">
-            <strong>Conferência de carregamentos e rotinas operacionais</strong>
-            <p>Acompanhamento prático para evitar falhas de registro, atrasos e perdas no dia a dia da operação.</p>
+        <div class="hero-media">
+          <img
+            src="prancheta-carregamento.jpeg"
+            alt="Prancheta com conferência de carregamento e checklist operacional"
+          />
+          <div class="hero-media-caption">
+            <strong>Conferência de carregamento e registros</strong>
+            <span>Checklist prático</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="servicos">
+    <section id="atuacao">
       <div class="container">
-        <span class="section-tag">O que fazemos</span>
-        <h2 class="section-title">Soluções completas para manter a empresa regularizada</h2>
-        <p class="section-lead">
-          Do controle de caixa às exigências mensais e anuais, estruturamos os processos para que você tenha
-          clareza sobre o negócio e tranquilidade para operar.
+        <span class="eyebrow">Frentes de atuação</span>
+        <h2 class="section-title">Onde atuamos com foco</h2>
+        <p class="section-sub">
+          Organização de processos, correção de pendências e acompanhamento contínuo sem excesso de ruído.
         </p>
 
         <div class="grid-3">
           <article class="card">
+            <div class="card-top-bar"></div>
+            <h3>Gestão e Auditoria</h3>
+            <p>
+              Análise de caixa, conferência de lançamentos e revisão de rotinas internas para apoiar
+              decisões seguras em empresas ME e EPP.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar warm"></div>
+            <h3>Regularizações e Guias Avulsas</h3>
+            <p>
+              Levantamento de pendências cadastrais, organização documental e emissão ou regularização
+              de guias avulsas conforme a necessidade pontual.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top-bar"></div>
             <h3>MEI e MEI Caminhoneiro</h3>
             <p>
-              Suporte próximo para microempreendedores individuais e motoristas autônomos que precisam manter
-              o CNPJ em dia sem perder tempo.
+              Acompanhamento mensal, suporte voltado à rotina de transporte e conferência de
+              carregamentos para manter a operação em dia.
             </p>
-            <ul>
-              <li>Acompanhamento mensal e emissão da guia DAS</li>
-              <li>Orientação para MEI Caminhoneiro</li>
-              <li>Conferência de carregamentos e notas/rotinas</li>
-              <li>Declaração anual e orientações do dia a dia</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Regularização e Pendências</h3>
-            <p>
-              Levantamento e organização de informações para regularizar situações em aberto e colocar
-              a rotina cadastral e fiscal nos trilhos.
-            </p>
-            <ul>
-              <li>Diagnóstico de pendências e débitos em aberto</li>
-              <li>Regularização cadastral e atualização de dados</li>
-              <li>Organização de comprovantes e obrigações</li>
-              <li>Acompanhamento até a normalização</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Gestão Empresarial e Auditoria</h3>
-            <p>
-              Análise criteriosa de fluxo de caixa, contas e processos internos para empresas ME, EPP
-              e operações em crescimento.
-            </p>
-            <ul>
-              <li>Controle de caixa e conciliação financeira</li>
-              <li>Auditoria de rotinas, lançamentos e processos</li>
-              <li>Relatórios claros para acompanhamento mensal</li>
-              <li>Suporte pontual ou contínuo conforme a demanda</li>
-            </ul>
           </article>
         </div>
       </div>
@@ -714,144 +602,187 @@ HTML
 
     <section id="planos">
       <div class="container">
-        <span class="section-tag">Planos e Avulsos</span>
-        <h2 class="section-title">Valores transparentes para cada etapa da empresa</h2>
-        <p class="section-lead">
-          Escolha o acompanhamento mensal adequado ao porte do seu negócio ou solicite atendimento avulso
-          para regularizações e demandas pontuais.
+        <span class="eyebrow">Acompanhamento mensal</span>
+        <h2 class="section-title">Planos transparentes</h2>
+        <p class="section-sub">
+          Planos mensais para acompanhamento contínuo ou atendimento avulso enviado diretamente pelo formulário.
         </p>
 
-        <div class="pricing-grid">
-          <article class="plan-card featured">
+        <div class="grid-3">
+          <article class="plan-card highlight">
             <div>
-              <span class="badge">MEI • Inclui emissão da guia DAS</span>
+              <span class="plan-label">Mensal &bull; MEI e Caminhoneiro</span>
               <h3>Plano MEI</h3>
               <div class="price">R$ 250,00 <span>/ mês</span></div>
-              <div class="price-note">O valor da guia DAS em si é cobrado à parte.</div>
-              <ul class="plan-list">
-                <li>Acompanhamento mensal completo do MEI</li>
-                <li>Emissão mensal da guia DAS</li>
-                <li>Suporte para MEI Caminhoneiro e rotinas de carregamento</li>
-                <li>Orientações e atendimento direto pelo canal da AG</li>
-              </ul>
+              <div class="plan-note">Valor da guia DAS cobrado à parte.</div>
+              <p>
+                Acompanhamento mensal do MEI, suporte ao MEI Caminhoneiro, orientações de rotina e
+                conferência operacional.
+              </p>
             </div>
-            <a class="btn btn-primary" href="#contato">Contratar Plano MEI</a>
+            <a href="#solicitar" data-servico="Plano MEI (R$ 250,00/mês + DAS à parte)" class="btn btn-primary selecionar-servico">
+              Solicitar Plano MEI
+            </a>
           </article>
 
           <article class="plan-card">
             <div>
-              <span class="badge">ME • Simples Nacional</span>
+              <span class="plan-label">Mensal &bull; Microempresa</span>
               <h3>Plano ME</h3>
               <div class="price">R$ 350,00 <span>/ mês</span></div>
-              <div class="price-note">Gestão contínua e conferência mensal para empresas ME.</div>
-              <ul class="plan-list">
-                <li>Acompanhamento mensal de movimentação e rotinas</li>
-                <li>Conferência de caixa, lançamentos e controles</li>
-                <li>Suporte na regularização e prevenção de pendências</li>
-                <li>Atendimento direto com foco em organização</li>
-              </ul>
+              <div class="plan-note">Rotina e conferência mensal para ME.</div>
+              <p>
+                Acompanhamento contínuo de movimentação, conferência de caixa e prevenção de pendências
+                no dia a dia da empresa.
+              </p>
             </div>
-            <a class="btn btn-outline" href="#contato">Contratar Plano ME</a>
+            <a href="#solicitar" data-servico="Plano ME (R$ 350,00/mês)" class="btn btn-ghost selecionar-servico">
+              Solicitar Plano ME
+            </a>
           </article>
 
           <article class="plan-card">
             <div>
-              <span class="badge">EPP e Serviços Avulsos</span>
+              <span class="plan-label">Sob medida &bull; Empresa de Pequeno Porte</span>
               <h3>Plano EPP</h3>
               <div class="price">A partir de R$ 550,00 <span>/ mês</span></div>
-              <div class="price-note">Escopo ajustado ao volume e à complexidade da operação.</div>
-              <ul class="plan-list">
-                <li>Gestão, análise de caixa e auditoria de processos</li>
-                <li>Acompanhamento de operações com maior volume</li>
-                <li>Possibilidade de serviços avulsos de regularização</li>
-                <li>Proposta alinhada à realidade da empresa</li>
-              </ul>
+              <div class="plan-note">Escopo ajustado ao volume da operação.</div>
+              <p>
+                Análise gerencial, auditoria de processos e suporte contínuo para operações com maior
+                volume e complexidade.
+              </p>
             </div>
-            <a class="btn btn-outline" href="#contato">Solicitar Proposta EPP</a>
+            <a href="#solicitar" data-servico="Plano EPP (a partir de R$ 550,00/mês)" class="btn btn-ghost selecionar-servico">
+              Solicitar Plano EPP
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="amanda">
-      <div class="container about-grid">
-        <div class="about-photo">
-          <img src="amanda-ag.png" alt="Amanda, responsável pela AG Análise e Gestão, em escritório claro" />
+    <section id="documentos">
+      <div class="container split-2">
+        <div class="card">
+          <span class="eyebrow">Checklist inicial</span>
+          <h3>Documentos para iniciar ou regularizar</h3>
+          <p>
+            Ter estes itens em mãos agiliza a análise inicial, a conferência cadastral e a emissão de guias:
+          </p>
+          <ul class="doc-list">
+            <li>Documento de identidade (RG ou CNH) e CPF do responsável</li>
+            <li>Comprovante de endereço atualizado</li>
+            <li>Número do CNPJ e dados de acesso / senha do portal (quando aplicável)</li>
+            <li>Guias, comprovantes de pagamento ou extratos recentes</li>
+            <li>Comprovantes, romaneios ou registros de carregamento (para transporte/MEI Caminhoneiro)</li>
+            <li>Relação de pendências, notificações ou demandas avulsas a regularizar</li>
+          </ul>
         </div>
 
-        <div class="about-content">
-          <span class="section-tag">Quem somos</span>
-          <h2 class="section-title">Amanda — AG Análise e Gestão</h2>
-          <p>
-            À frente da AG Análise e Gestão, Amanda atua com foco em clareza, responsabilidade e proximidade
-            com cada cliente. O trabalho nasceu para ajudar empreendedores, autônomos e transportadores a
-            deixarem de lado a insegurança com papéis, prazos e números.
-          </p>
-          <p>
-            Seja organizando o dia a dia do MEI e do MEI Caminhoneiro, conferindo carregamentos e
-            documentos ou estruturando a gestão financeira e a regularização de empresas, cada atendimento
-            é feito com linguagem simples e acompanhamento prático.
-          </p>
-
-          <div class="about-pillars">
-            <div class="pillar">
-              <strong>Atendimento humano e direto</strong>
-              <span>Explicações claras, sem complicação desnecessária.</span>
-            </div>
-            <div class="pillar">
-              <strong>Olhar atento aos detalhes</strong>
-              <span>Conferência de registros, guias e rotinas operacionais.</span>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contato">Falar com a Amanda</a>
-            <a class="btn btn-outline" href="#servicos">Ver todos os serviços</a>
+        <div class="about-box">
+          <img src="amanda-ag.png" alt="Amanda, responsável pela AG Análise e Gestão" />
+          <div>
+            <span class="eyebrow">Condução</span>
+            <h3>Amanda</h3>
+            <p>
+              Atendimento direto, sem rodeios e atento aos detalhes que afetam a regularidade e a
+              clareza financeira do negócio — seja em planos mensais, regularizações ou guias avulsas.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contato">
+    <section id="solicitar">
       <div class="container">
-        <div class="contact-box">
-          <div>
-            <span class="section-tag">Solicite seu atendimento</span>
-            <h2 class="section-title">Pronto para organizar ou regularizar o seu negócio?</h2>
-            <p>
-              Fale com a AG Análise e Gestão pelo WhatsApp ou acompanhe nosso conteúdo no Instagram para tirar
-              dúvidas sobre o Plano MEI (R$ 250,00/mês + guia DAS à parte), MEI Caminhoneiro, regularização e
-              gestão empresarial.
-            </p>
+        <span class="eyebrow">Atendimento direto</span>
+        <h2 class="section-title">Envie sua solicitação para o WhatsApp</h2>
+        <p class="section-sub">
+          Informe o tipo de serviço ou especifique se precisa de <strong>guias avulsas</strong>. A mensagem
+          já abre formatada para o WhatsApp (74) 99903-9274.
+        </p>
+
+        <form id="form-whatsapp" class="form-wrap">
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Seu nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Ex.: João Silva" required />
+            </div>
+
+            <div class="field">
+              <label for="tipo-atendimento">Tipo de serviço ou guias avulsas</label>
+              <select id="tipo-atendimento" name="tipo-atendimento" required>
+                <option value="Guias avulsas (especificar abaixo)">Guias avulsas (especificar abaixo)</option>
+                <option value="Plano MEI (R$ 250,00/mês + DAS à parte)">Plano MEI — R$ 250,00/mês (DAS à parte)</option>
+                <option value="Plano ME (R$ 350,00/mês)">Plano ME — R$ 350,00/mês</option>
+                <option value="Plano EPP (a partir de R$ 550,00/mês)">Plano EPP — A partir de R$ 550,00/mês</option>
+                <option value="Regularização cadastral / pendências">Regularização cadastral / pendências</option>
+                <option value="MEI Caminhoneiro e conferência de carregamento">MEI Caminhoneiro e conferência de carregamento</option>
+                <option value="Gestão empresarial e auditoria">Gestão empresarial e auditoria</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="detalhes-guias">Detalhes do serviço, guias avulsas e documentos disponíveis</label>
+              <textarea
+                id="detalhes-guias"
+                name="detalhes-guias"
+                placeholder="Ex.: Preciso de guias avulsas referentes a... / Quero regularizar... / Tenho RG, CPF, CNPJ e comprovantes."
+                required
+              ></textarea>
+            </div>
           </div>
 
-          <div class="contact-channels">
-            <a class="channel-link primary" href="https://wa.me/5574999039274" target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp: (74) 99903-9274</span>
-            </a>
-            <a class="channel-link" href="https://www.instagram.com/ag_analise_gestao/" target="_blank" rel="noopener noreferrer">
-              <svg class="icon-svg"><use href="#icon-instagram" /></svg>
-              <span>Instagram: @ag_analise_gestao</span>
-            </a>
+          <div class="form-footer">
+            <span class="form-hint">Envia direto para WhatsApp (74) 99903-9274</span>
+            <button type="submit" class="btn btn-primary">Abrir no WhatsApp</button>
           </div>
-        </div>
+        </form>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <div class="footer-social">
-        <a href="https://wa.me/5574999039274" target="_blank" rel="noopener noreferrer">
-          <span>(74) 99903-9274</span>
-        </a>
-        <a href="https://www.instagram.com/ag_analise_gestao/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-svg"><use href="#icon-instagram" /></svg>
-          <span>@ag_analise_gestao</span>
-        </a>
-      </div>
-      AG Análise e Gestão • Gestão Empresarial, Auditoria, Regularização e MEI
+      AG Análise e Gestão &bull; WhatsApp (74) 99903-9274 &bull; @ag_analise_gestao
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('form-whatsapp');
+      const selectServico = document.getElementById('tipo-atendimento');
+      const botoesPlano = document.querySelectorAll('.selecionar-servico');
+
+      botoesPlano.forEach(function (botao) {
+        botao.addEventListener('click', function () {
+          const valor = botao.getAttribute('data-servico');
+          if (!valor) return;
+          for (let i = 0; i < selectServico.options.length; i++) {
+            if (selectServico.options[i].value === valor) {
+              selectServico.selectedIndex = i;
+              break;
+            }
+          }
+        });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const servico = selectServico.value;
+        const detalhes = document.getElementById('detalhes-guias').value.trim();
+
+        const linhas = [
+          'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão.',
+          nome ? 'Nome: ' + nome : '',
+          'Solicitação: ' + servico,
+          detalhes ? 'Detalhes / Guias avulsas / Documentos: ' + detalhes : ''
+        ].filter(Boolean);
+
+        const url = 'https://wa.me/5574999039274?text=' + encodeURIComponent(linhas.join('\n'));
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
 </body>
 </html>
