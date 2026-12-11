@@ -12,7 +12,6 @@
       --bg-page: #f8f7f4;
       --bg-card: #ffffff;
       --bg-dark: #101318;
-      --bg-dark-soft: #181d25;
       --ink-dark: #14181f;
       --ink-body: #424956;
       --gold: #c8962e;
@@ -68,7 +67,7 @@
       padding: 0 24px;
     }
 
-    /* Cabeçalho limpo */
+    /* Cabeçalho */
     header {
       position: sticky;
       top: 0;
@@ -93,11 +92,12 @@
     }
 
     .brand img {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--line-gold);
+      background-color: var(--bg-dark);
     }
 
     .brand-title {
@@ -162,7 +162,7 @@
       font-size: 0.98rem;
       color: var(--ink-body);
       max-width: 720px;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
     }
 
     .btn {
@@ -345,12 +345,6 @@
       gap: 22px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--line);
@@ -370,7 +364,7 @@
       color: var(--ink-body);
     }
 
-    /* Auditoria específica */
+    /* Auditoria */
     .audit-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -468,7 +462,7 @@
       font-weight: 700;
     }
 
-    /* Espaço de Serviços Avulsos / Guias como botões */
+    /* Serviços Avulsos / Guias */
     .avulsos-box {
       margin-top: 28px;
       background-color: #fbf7ee;
@@ -480,13 +474,7 @@
 
     .avulsos-box h3 {
       font-size: 1.32rem;
-      margin-bottom: 8px;
-    }
-
-    .avulsos-box p {
-      font-size: 0.93rem;
-      color: var(--ink-body);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .guias-btns {
@@ -513,13 +501,12 @@
       color: var(--bg-dark);
     }
 
-    /* Alcance Brasil + Amanda */
+    /* Alcance Brasil + Liderança */
     .reach-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 32px;
-      align-items: center;
-      margin-bottom: 28px;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      align-items: stretch;
     }
 
     .map-card {
@@ -529,11 +516,14 @@
       padding: 24px;
       box-shadow: var(--shadow);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .map-card svg {
-      width: 190px;
-      height: 190px;
+      width: 185px;
+      height: 185px;
       margin: 0 auto 12px;
     }
 
@@ -549,21 +539,26 @@
       color: var(--ink-body);
     }
 
+    .leaders-stack {
+      display: grid;
+      gap: 20px;
+    }
+
     .about-card {
       background-color: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 24px;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
       align-items: center;
     }
 
     .about-card img {
-      width: 160px;
-      height: 200px;
+      width: 150px;
+      height: 190px;
       object-fit: cover;
       object-position: top center;
       border-radius: 10px;
@@ -571,24 +566,28 @@
     }
 
     .about-card h3 {
-      font-size: 1.32rem;
-      margin-bottom: 10px;
+      font-size: 1.28rem;
+      margin-bottom: 8px;
     }
 
     .about-card p {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink-body);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    /* Formulário de marcação rápida para WhatsApp */
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Seleção rápida em formato de botões */
     .quick-form {
       background-color: var(--bg-card);
       border: 1px solid var(--line-gold);
       border-radius: 14px;
       padding: 30px;
       box-shadow: var(--shadow);
-      max-width: 820px;
+      max-width: 860px;
     }
 
     .choice-group {
@@ -596,7 +595,7 @@
     }
 
     .choice-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -605,37 +604,36 @@
       display: block;
     }
 
-    .options-grid {
+    .buttons-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .option-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--line);
+    .select-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
       border-radius: 10px;
+      border: 1.5px solid var(--line);
       background-color: var(--bg-page);
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
       color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .option-pill:hover {
+    .select-btn:hover {
       border-color: var(--gold);
       background-color: #fbf7ee;
     }
 
-    .option-pill input {
-      accent-color: var(--gold-dark);
-      width: 17px;
-      height: 17px;
-      cursor: pointer;
+    .select-btn.active {
+      background-color: var(--gold);
+      border-color: var(--gold-dark);
+      color: var(--bg-dark);
     }
 
     footer {
@@ -672,7 +670,7 @@
     }
 
     @media (max-width: 640px) {
-      .options-grid,
+      .buttons-grid,
       .about-card {
         grid-template-columns: 1fr;
       }
@@ -694,7 +692,7 @@
   <header>
     <div class="container nav-row">
       <a href="#topo" class="brand">
-        <img src="Logo Preta.jpeg" alt="Logotipo AG Análise e Gestão" />
+        <img src="Logo%20Preta.jpeg" alt="Logotipo AG Análise e Gestão" />
         <span>
           <span class="brand-title">AG Análise e Gestão</span>
           <span class="brand-sub">Soluções Empresariais</span>
@@ -705,7 +703,7 @@
         <a href="#auditoria">Auditoria</a>
         <a href="#planos">Planos e Avulsos</a>
         <a href="#sobre">Quem Conduz</a>
-        <a href="#marcar">Marcar no WhatsApp</a>
+        <a href="#marcar">Selção rapida</a>
       </nav>
     </div>
   </header>
@@ -715,15 +713,15 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Soluções Empresariais</span>
-          <h1>Gestão, auditoria e regularização com <span>clareza estratégica</span></h1>
+          <h1>Gestão, auditoria e regularização com clareza estratégica</h1>
           <p>
             Atendimento para Jacobina, região e todo o Brasil, unindo análise de fluxo de caixa,
             Diagnóstico 360 AG, auditoria, regularização, abertura de CNPJ MEI Caminhoneiro e
             emissão ou encerramento de documentos fiscais e operacionais.
           </p>
           <div class="hero-cta">
-            <a href="#marcar" class="btn btn-gold">Marcar atendimento no WhatsApp</a>
-            <a href="#planos" class="btn btn-outline">Ver planos e avulsos</a>
+            <a href="#marcar" class="btn btn-gold">Selção rapida ... o que vc precisa?</a>
+            <a href="#planos" class="btn btn-outline">Planos e avulsos</a>
           </div>
         </div>
 
@@ -753,8 +751,7 @@
         <span class="eyebrow">Soluções Empresariais</span>
         <h2 class="section-title">Serviços para cada necessidade do negócio</h2>
         <p class="section-sub">
-          Do Diagnóstico 360 AG à abertura, regularização e emissão de documentos, cada etapa é
-          conduzida com organização e foco na resolução.
+          Do Diagnóstico 360 AG à abertura, regularização e emissão de documentos:
         </p>
 
         <div class="diag-box">
@@ -762,10 +759,9 @@
             <span class="eyebrow">Diagnóstico 360 AG</span>
             <h3>Diagnóstico 360 AG</h3>
             <p>
-              Diagnóstico 360 AG — Análise completa da empresa para identificar pontos fortes,
+              Diagnóstico 360 AG - Análise completa da empresa para identificar pontos fortes,
               gargalos, riscos e oportunidades, proporcionando uma visão clara do negócio, para
-              apresentar estratégias resolutivas na tomada de decisão, da gestão financeira à gestão
-              comercial.
+              apresentar estratégias resolutivas na tomada de decisão.
             </p>
           </div>
           <ul class="diag-list">
@@ -781,15 +777,15 @@
             <h3>Emissão de NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e</h3>
             <p>
               Emissão e conferência de NF-e, NFS-e, CIOT, CT-e, DAE e emissão até a finalização do
-              MDF-e, evitando pendências em aberto e falhas na operação.
+              MDF-e:
             </p>
           </article>
 
           <article class="card">
             <h3>Abertura de CNPJ MEI Caminhoneiro</h3>
             <p>
-              Abertura estruturada do CNPJ MEI Caminhoneiro com orientação inicial correta sobre a
-              categoria de transporte, enquadramento e deveres da atividade.
+              Abertura estruturada do CNPJ MEI Caminhoneiro com orientação inicial sobre categoria,
+              enquadramento e rotina da atividade.
             </p>
           </article>
 
@@ -797,31 +793,31 @@
             <h3>Regularização MEI Caminhoneiro</h3>
             <p>
               Levantamento e regularização de pendências, guias, encerramento de documentos e
-              organização cadastral do MEI Caminhoneiro para rodar com tranquilidade.
+              organização cadastral do MEI Caminhoneiro.
             </p>
           </article>
 
           <article class="card">
             <h3>Gestão e Fluxo de Caixa</h3>
             <p>
-              Organização financeira com análise de fluxo de caixa, controle de entradas e saídas,
-              acompanhamento de rotinas e apoio à tomada de decisão.
+              Organização financeira com análise de fluxo de caixa, acompanhamento de movimentações e
+              apoio na gestão diária.
             </p>
           </article>
 
           <article class="card">
             <h3>Auditoria Empresarial</h3>
             <p>
-              Verificação minuciosa de registros, lançamentos, documentos e processos para apontar
-              inconsistências, riscos e melhorias reais.
+              Verificação de registros, lançamentos, documentos e rotinas internas para identificar
+              divergências e riscos.
             </p>
           </article>
 
           <article class="card">
-            <h3>Soluções Empresariais Sob Medida</h3>
+            <h3>Soluções Empresariais</h3>
             <p>
-              Acompanhamento recorrente ou avulso para negócios em Jacobina, região e todo o Brasil,
-              adequando o suporte ao momento da empresa.
+              Acompanhamento contínuo ou pontual para empresas e motoristas em Jacobina, região e
+              todo o Brasil.
             </p>
           </article>
         </div>
@@ -831,10 +827,9 @@
     <section id="auditoria">
       <div class="container">
         <span class="eyebrow">Auditoria</span>
-        <h2 class="section-title">Como funciona a auditoria na AG Análise e Gestão</h2>
+        <h2 class="section-title">Como funciona a auditoria</h2>
         <p class="section-sub">
-          A auditoria examina o que está acontecendo na prática dentro da empresa para dar segurança
-          antes que pequenos erros virem prejuízo maior.
+          Análise detalhada da operação para dar segurança e clareza na tomada de decisão:
         </p>
 
         <div class="audit-grid">
@@ -842,9 +837,8 @@
             <span class="step">01 &bull; Onde olhamos</span>
             <h3>Fluxo de Caixa, Registros e Documentos</h3>
             <p>
-              Olhamos para a análise de fluxo de caixa, lançamentos financeiros, guias, notas e
-              documentos emitidos ou encerrados (como NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e), além
-              dos processos de rotina.
+              Analisamos o fluxo de caixa, lançamentos financeiros, guias, notas e documentos
+              emitidos ou encerrados (NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e) e os processos internos.
             </p>
           </article>
 
@@ -852,9 +846,8 @@
             <span class="step">02 &bull; O que buscamos</span>
             <h3>Inconsistências, Gargalos e Riscos</h3>
             <p>
-              Buscamos divergências entre o que foi registrado e o que ocorreu de fato, pendências
-              não encerradas, falhas de conferência, gargalos operacionais e riscos financeiros ou
-              cadastrais.
+              Buscamos diferenças entre o registrado e o executado, pendências em aberto, falhas de
+              conferência, gargalos operacionais e riscos fiscais ou financeiros.
             </p>
           </article>
 
@@ -862,9 +855,8 @@
             <span class="step">03 &bull; Como funciona</span>
             <h3>Levantamento, Apontamento e Correção</h3>
             <p>
-              Levantamos os dados do período, conferimos item por item, apresentamos um panorama
-              claro do que foi encontrado e definimos as correções e rotinas de controle para o dia
-              a dia.
+              Levantamos as informações do período, conferimos os itens, apresentamos os pontos
+              encontrados e direcionamos as correções e controles necessários.
             </p>
           </article>
         </div>
@@ -874,10 +866,9 @@
     <section id="planos">
       <div class="container">
         <span class="eyebrow">Planos e Avulsos</span>
-        <h2 class="section-title">Planos separados e serviços avulsos</h2>
+        <h2 class="section-title">Planos e serviços avulsos</h2>
         <p class="section-sub">
-          Veja o que é feito em cada modalidade de acompanhamento ou clique direto na guia avulsa
-          desejada para falar no WhatsApp.
+          Modalidades estruturadas conforme a necessidade da operação:
         </p>
 
         <div class="plans-grid">
@@ -894,7 +885,7 @@
                 <li>Suporte para rotinas e demandas do dia a dia</li>
               </ul>
             </div>
-            <a href="#marcar" data-marcar="Plano: Você MEI" class="btn btn-outline marcar-atalho">Selecionar Você MEI</a>
+            <a href="#marcar" data-selecionar="Plano: Você MEI" class="btn btn-outline atalho-selecao">Você MEI</a>
           </article>
 
           <article class="plan-card">
@@ -902,7 +893,7 @@
               <span class="plan-tag">Plano 02</span>
               <h3>MEI Caminhoneiro</h3>
               <div class="plan-price">Conforme tabela acordada</div>
-              <div class="plan-note">Foco na rotina do transportador autônomo.</div>
+              <div class="plan-note">Rotina do transportador autônomo.</div>
               <ul class="plan-items">
                 <li>Acompanhamento mensal voltado ao MEI Caminhoneiro</li>
                 <li>Conferência de carregamento e despacho de carga</li>
@@ -910,7 +901,7 @@
                 <li>Regularização e orientação para manter o cadastro em dia</li>
               </ul>
             </div>
-            <a href="#marcar" data-marcar="Plano: MEI Caminhoneiro" class="btn btn-outline marcar-atalho">Selecionar MEI Caminhoneiro</a>
+            <a href="#marcar" data-selecionar="Plano: MEI Caminhoneiro" class="btn btn-outline atalho-selecao">MEI Caminhoneiro</a>
           </article>
 
           <article class="plan-card">
@@ -918,15 +909,15 @@
               <span class="plan-tag">Plano 03</span>
               <h3>ME</h3>
               <div class="plan-price">Valor a combinar</div>
-              <div class="plan-note">O valor varia conforme a empresa tenha ou não contador.</div>
+              <div class="plan-note">Varia caso a empresa tenha ou não contador.</div>
               <ul class="plan-items">
                 <li>Acompanhamento mensal estruturado para Microempresa</li>
                 <li>Análise de fluxo de caixa e conferência de rotinas</li>
-                <li>Alinhamento de escopo se a empresa já possuir contador ou não</li>
+                <li>Definição de valor conforme a empresa tenha ou não contador</li>
                 <li>Apoio na prevenção de pendências e organização operacional</li>
               </ul>
             </div>
-            <a href="#marcar" data-marcar="Plano: ME (a combinar conforme contador)" class="btn btn-outline marcar-atalho">Selecionar Plano ME</a>
+            <a href="#marcar" data-selecionar="Plano: ME (valor a combinar conforme contador)" class="btn btn-outline atalho-selecao">Plano ME</a>
           </article>
 
           <article class="plan-card">
@@ -934,34 +925,30 @@
               <span class="plan-tag">Plano 04</span>
               <h3>EPP</h3>
               <div class="plan-price">Valor a combinar</div>
-              <div class="plan-note">O valor varia conforme a empresa tenha ou não contador.</div>
+              <div class="plan-note">Varia caso a empresa tenha ou não contador.</div>
               <ul class="plan-items">
                 <li>Acompanhamento para Empresa de Pequeno Porte</li>
                 <li>Análise de fluxo de caixa, indicadores e processos</li>
-                <li>Definição de valor considerando se há ou não contador atuante</li>
+                <li>Definição de valor conforme a empresa tenha ou não contador</li>
                 <li>Suporte contínuo para decisões financeiras e comerciais</li>
               </ul>
             </div>
-            <a href="#marcar" data-marcar="Plano: EPP (a combinar conforme contador)" class="btn btn-outline marcar-atalho">Selecionar Plano EPP</a>
+            <a href="#marcar" data-selecionar="Plano: EPP (valor a combinar conforme contador)" class="btn btn-outline atalho-selecao">Plano EPP</a>
           </article>
         </div>
 
         <div class="avulsos-box">
-          <span class="eyebrow">Serviços Avulsos &bull; Guias</span>
-          <h3>Solicitação avulsa de guias e documentos</h3>
-          <p>
-            Precisa de uma guia ou emissão/encerramento pontual sem plano mensal? Clique na opção
-            abaixo para abrir direto no WhatsApp (74) 99903-9274:
-          </p>
+          <span class="eyebrow">Serviços Avulsos</span>
+          <h3>Guias e documentos avulsos</h3>
           <div class="guias-btns">
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NF-e</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NFS-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NFS-e</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CIOT." target="_blank" rel="noopener noreferrer" class="guia-btn">CIOT</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CT-e." target="_blank" rel="noopener noreferrer" class="guia-btn">CT-e</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20DAE." target="_blank" rel="noopener noreferrer" class="guia-btn">DAE</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20emiss%C3%A3o%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Emissão</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20encerramento%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Encerramento</a>
-            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20guia%20avulsa%20DAS." target="_blank" rel="noopener noreferrer" class="guia-btn">Guia DAS Avulsa</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NF-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NFS-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NFS-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CIOT." target="_blank" rel="noopener noreferrer" class="guia-btn">CIOT</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CT-e." target="_blank" rel="noopener noreferrer" class="guia-btn">CT-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20DAE." target="_blank" rel="noopener noreferrer" class="guia-btn">DAE</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20emiss%C3%A3o%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Emissão</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20encerramento%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Encerramento</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda%20e%20Valesca!%20Gostaria%20de%20solicitar%20guia%20avulsa%20DAS." target="_blank" rel="noopener noreferrer" class="guia-btn">Guia DAS Avulsa</a>
           </div>
         </div>
       </div>
@@ -974,9 +961,9 @@
 
         <div class="reach-grid">
           <div class="map-card">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Mapa estilizado do Brasil">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Mapa do Brasil">
               <path
-                fill="#eef4f2"
+                fill="#fbf7ee"
                 stroke="#c8962e"
                 stroke-width="2.5"
                 d="M78,18 L112,24 L132,38 L158,42 L176,62 L168,84 L182,102 L166,124 L148,136 L132,162 L114,182 L96,174 L88,150 L66,136 L52,118 L28,108 L22,86 L42,66 L54,42 Z"
@@ -985,23 +972,41 @@
               <circle cx="136" cy="96" r="13" fill="none" stroke="#9a6e17" stroke-width="1.8" />
             </svg>
             <strong>Jacobina, região e todo o Brasil</strong>
-            <span>Suporte presencial e remoto para empresas e motoristas em todo o país.</span>
+            <span>Atuação em Jacobina, região e todo o território nacional.</span>
           </div>
 
-          <div class="about-card">
-            <img src="amanda-ag.png" alt="Amanda Gomes de Castro, AG Análise e Gestão" />
-            <div>
-              <span class="eyebrow">Quem conduz</span>
-              <h3>Amanda Gomes de Castro</h3>
-              <p>
-                Amanda Gomes de Castro, natural de Jacobina Bahia, formada em administração e gestão
-                comercial.
-              </p>
-              <p>
-                Conduz a AG Análise e Gestão com proximidade, clareza e foco em soluções práticas —
-                do Diagnóstico 360 AG e auditoria ao acompanhamento de planos e rotinas do MEI
-                Caminhoneiro e empresas.
-              </p>
+          <div class="leaders-stack">
+            <div class="about-card">
+              <img src="amanda-ag.png" alt="Amanda Gomes de Castro, AG Análise e Gestão" />
+              <div>
+                <span class="eyebrow">Gestão e Diagnóstico</span>
+                <h3>Amanda Gomes de Castro</h3>
+                <p>
+                  Amanda Gomes de Castro, natural de Jacobina Bahia, formada em administração e gestão
+                  comercial.
+                </p>
+                <p>
+                  Atua na gestão empresarial, análise de fluxo de caixa, auditoria, Diagnóstico 360 AG
+                  e estratégias resolutivas para o negócio.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-card">
+              <img src="WhatsApp Image 2026-12-11 at 07.48.09 (1).jpeg" alt="Valesca Neves, analista fiscal e co-fundadora da AG – Análise e Gestão" />
+              <div>
+                <span class="eyebrow">Análise Fiscal e Transportadores</span>
+                <h3>Valesca Neves</h3>
+                <p>
+                  Valesca Neves, analista fiscal e co-fundadora da AG – Análise e Gestão, possui ampla
+                  experiência na área de documentação e regularização de transportadores, com foco em
+                  MEI Caminhoneiro, CT-e, MDF-e e demais obrigações do setor.
+                </p>
+                <p>
+                  Sua atuação estratégica contribui para a organização, conformidade fiscal,
+                  otimização de processos e desenvolvimento sustentável das empresas.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1010,45 +1015,41 @@
 
     <section id="marcar">
       <div class="container">
-        <span class="eyebrow">Seleção rápida</span>
-        <h2 class="section-title">Marque o que você precisa e envie no WhatsApp</h2>
-        <p class="section-sub">
-          Basta marcar as opções abaixo e clicar em enviar para abrir a conversa já preenchida no
-          WhatsApp (74) 99903-9274.
-        </p>
+        <span class="eyebrow">Atendimento direto</span>
+        <h2 class="section-title">Selção rapida ... o que vc precisa?</h2>
 
-        <form id="form-rapido" class="quick-form">
+        <form id="form-botoes" class="quick-form">
           <div class="choice-group">
             <span class="choice-title">Planos</span>
-            <div class="options-grid">
-              <label class="option-pill"><input type="checkbox" value="Plano: Você MEI (DAS à parte)" /><span>Você MEI</span></label>
-              <label class="option-pill"><input type="checkbox" value="Plano: MEI Caminhoneiro" /><span>MEI Caminhoneiro</span></label>
-              <label class="option-pill"><input type="checkbox" value="Plano: ME (valor a combinar conforme contador)" /><span>ME (valor a combinar)</span></label>
-              <label class="option-pill"><input type="checkbox" value="Plano: EPP (valor a combinar conforme contador)" /><span>EPP (valor a combinar)</span></label>
+            <div class="buttons-grid">
+              <button type="button" class="select-btn" data-valor="Plano: Você MEI (DAS à parte)">Você MEI</button>
+              <button type="button" class="select-btn" data-valor="Plano: MEI Caminhoneiro">MEI Caminhoneiro</button>
+              <button type="button" class="select-btn" data-valor="Plano: ME (valor a combinar conforme contador)">ME (valor a combinar)</button>
+              <button type="button" class="select-btn" data-valor="Plano: EPP (valor a combinar conforme contador)">EPP (valor a combinar)</button>
             </div>
           </div>
 
           <div class="choice-group">
-            <span class="choice-title">Soluções, Auditoria e Serviços Avulsos</span>
-            <div class="options-grid">
-              <label class="option-pill"><input type="checkbox" value="Diagnóstico 360 AG" /><span>Diagnóstico 360 AG</span></label>
-              <label class="option-pill"><input type="checkbox" value="Auditoria Empresarial" /><span>Auditoria Empresarial</span></label>
-              <label class="option-pill"><input type="checkbox" value="Análise de Fluxo de Caixa" /><span>Análise de Fluxo de Caixa</span></label>
-              <label class="option-pill"><input type="checkbox" value="Abertura de CNPJ MEI Caminhoneiro" /><span>Abertura de CNPJ MEI Caminhoneiro</span></label>
-              <label class="option-pill"><input type="checkbox" value="Regularização MEI Caminhoneiro" /><span>Regularização MEI Caminhoneiro</span></label>
-              <label class="option-pill"><input type="checkbox" value="Guias e Documentos Avulsos (NF-e / NFS-e / CIOT / CT-e / DAE / MDF-e)" /><span>Guias e Documentos Avulsos</span></label>
+            <span class="choice-title">Serviços e Guias Avulsas</span>
+            <div class="buttons-grid">
+              <button type="button" class="select-btn" data-valor="Diagnóstico 360 AG">Diagnóstico 360 AG</button>
+              <button type="button" class="select-btn" data-valor="Auditoria Empresarial">Auditoria Empresarial</button>
+              <button type="button" class="select-btn" data-valor="Análise de Fluxo de Caixa">Análise de Fluxo de Caixa</button>
+              <button type="button" class="select-btn" data-valor="Abertura de CNPJ MEI Caminhoneiro">Abertura de CNPJ MEI Caminhoneiro</button>
+              <button type="button" class="select-btn" data-valor="Regularização MEI Caminhoneiro">Regularização MEI Caminhoneiro</button>
+              <button type="button" class="select-btn" data-valor="Guias Avulsas (NF-e / NFS-e / CIOT / CT-e / DAE / MDF-e)">Guias Avulsas (NF-e, NFS-e, CIOT, CT-e, DAE, MDF-e)</button>
             </div>
           </div>
 
           <div class="choice-group">
-            <span class="choice-title">Situação de Contador (para ME e EPP)</span>
-            <div class="options-grid">
-              <label class="option-pill"><input type="checkbox" value="Empresa possui contador" /><span>Possui contador</span></label>
-              <label class="option-pill"><input type="checkbox" value="Empresa não possui contador" /><span>Não possui contador</span></label>
+            <span class="choice-title">Contador (para ME e EPP)</span>
+            <div class="buttons-grid">
+              <button type="button" class="select-btn" data-valor="Empresa possui contador">Possui contador</button>
+              <button type="button" class="select-btn" data-valor="Empresa não possui contador">Não possui contador</button>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-gold">Enviar seleção para o WhatsApp</button>
+          <button type="submit" class="btn btn-gold">Enviar seleção no WhatsApp</button>
         </form>
       </div>
     </section>
@@ -1065,17 +1066,23 @@
 
   <script>
     (function () {
-      const form = document.getElementById('form-rapido');
-      const checkboxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
-      const atalhos = document.querySelectorAll('.marcar-atalho');
+      const form = document.getElementById('form-botoes');
+      const botoesSelecao = Array.from(form.querySelectorAll('.select-btn'));
+      const atalhosPlano = document.querySelectorAll('.atalho-selecao');
 
-      atalhos.forEach(function (link) {
+      botoesSelecao.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.toggle('active');
+        });
+      });
+
+      atalhosPlano.forEach(function (link) {
         link.addEventListener('click', function () {
-          const alvo = link.getAttribute('data-marcar');
+          const alvo = link.getAttribute('data-selecionar');
           if (!alvo) return;
-          checkboxes.forEach(function (box) {
-            if (box.value.indexOf(alvo.replace('Plano: ', '')) !== -1) {
-              box.checked = true;
+          botoesSelecao.forEach(function (btn) {
+            if (btn.getAttribute('data-valor') === alvo) {
+              btn.classList.add('active');
             }
           });
         });
@@ -1083,15 +1090,15 @@
 
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-        const marcados = checkboxes
-          .filter(function (box) { return box.checked; })
-          .map(function (box) { return '• ' + box.value; });
+        const selecionados = botoesSelecao
+          .filter(function (btn) { return btn.classList.contains('active'); })
+          .map(function (btn) { return '• ' + btn.getAttribute('data-valor'); });
 
-        const corpo = marcados.length
-          ? 'Olá, Amanda! Marquei as seguintes opções no site da AG Análise e Gestão:\n' + marcados.join('\n')
-          : 'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão.';
+        const texto = selecionados.length
+          ? 'Olá! Selecionei as seguintes opções no site da AG Análise e Gestão:\n' + selecionados.join('\n')
+          : 'Olá! Gostaria de atendimento na AG Análise e Gestão.';
 
-        const url = 'https://wa.me/5574999039274?text=' + encodeURIComponent(corpo);
+        const url = 'https://wa.me/5574999039274?text=' + encodeURIComponent(texto);
         window.open(url, '_blank', 'noopener,noreferrer');
       });
     })();
