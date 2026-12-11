@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AG Análise e Gestão | Jacobina BA — Gestão, Diagnóstico 360 e Regularização</title>
+  <title>AG Análise e Gestão | Soluções Empresariais, Auditoria e Regularização</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f7f8fa;
+      --bg-page: #f8f7f4;
       --bg-card: #ffffff;
-      --bg-tint: #eef4f2;
+      --bg-dark: #101318;
+      --bg-dark-soft: #181d25;
       --ink-dark: #14181f;
-      --ink-body: #3f4754;
-      --accent: #0f5c4c;
-      --accent-hover: #0a4438;
-      --accent-warm: #c48a28;
-      --accent-soft: rgba(15, 92, 76, 0.09);
-      --line: #e2e6ec;
-      --line-accent: rgba(15, 92, 76, 0.24);
-      --shadow: 0 12px 32px rgba(20, 24, 31, 0.06);
+      --ink-body: #424956;
+      --gold: #c8962e;
+      --gold-bright: #dfb046;
+      --gold-dark: #9a6e17;
+      --gold-soft: rgba(200, 150, 46, 0.12);
+      --line: #e4dfd3;
+      --line-gold: rgba(200, 150, 46, 0.36);
+      --shadow: 0 14px 34px rgba(16, 19, 24, 0.06);
     }
 
     * {
@@ -41,11 +42,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-name {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
+    h1, h2, h3, .brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 600;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      line-height: 1.22;
       color: var(--ink-dark);
     }
 
@@ -61,7 +63,7 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -70,10 +72,10 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      z-index: 50;
+      background-color: rgba(16, 19, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-gold);
     }
 
     .nav-row {
@@ -81,76 +83,86 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      min-height: 74px;
+      min-height: 76px;
     }
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
 
-    .brand-name {
-      font-size: 1.35rem;
-      font-weight: 600;
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line-gold);
     }
 
-    .brand-tag {
-      font-size: 0.76rem;
+    .brand-title {
+      font-size: 1.15rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+      display: block;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      color: var(--ink-body);
+      color: #e6e8ec;
       transition: color 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: var(--gold-bright);
     }
 
     /* Seções */
     section {
-      padding: 76px 0;
+      padding: 78px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      background-color: var(--accent-soft);
+      letter-spacing: 0.11em;
+      color: var(--gold-dark);
+      background-color: var(--gold-soft);
+      border: 1px solid var(--line-gold);
       padding: 5px 12px;
       border-radius: 6px;
       margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
       margin-bottom: 12px;
     }
 
     .section-sub {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--ink-body);
-      max-width: 680px;
-      margin-bottom: 40px;
+      max-width: 720px;
+      margin-bottom: 38px;
     }
 
     .btn {
@@ -159,62 +171,61 @@
       justify-content: center;
       padding: 12px 22px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      border: 1.5px solid var(--accent);
+      border: 1.5px solid var(--gold);
       transition: all 0.2s ease;
     }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--bg-dark);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
+    .btn-gold:hover {
+      background-color: var(--gold-bright);
+      border-color: var(--gold-bright);
     }
 
-    .btn-ghost {
+    .btn-outline {
       background-color: var(--bg-card);
       color: var(--ink-dark);
       border-color: var(--line);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
     }
 
     /* Hero */
     .hero {
       padding: 68px 0;
-      background: linear-gradient(135deg, #ffffff 0%, var(--bg-tint) 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #fbf7ee 100%);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      gap: 42px;
       align-items: center;
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 4.2vw, 3.35rem);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
       margin-bottom: 18px;
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
+    .hero h1 span {
+      color: var(--gold-dark);
     }
 
     .hero p {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--ink-body);
-      margin-bottom: 28px;
-      max-width: 560px;
+      margin-bottom: 26px;
+      max-width: 580px;
     }
 
     .hero-cta {
@@ -225,7 +236,7 @@
 
     .hero-media {
       background-color: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-gold);
       border-radius: 14px;
       padding: 14px;
       box-shadow: var(--shadow);
@@ -233,7 +244,7 @@
 
     .hero-media img {
       width: 100%;
-      height: 350px;
+      height: 330px;
       object-fit: cover;
       border-radius: 10px;
       margin-bottom: 12px;
@@ -249,14 +260,16 @@
     }
 
     .hero-media-caption strong {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink-dark);
     }
 
     .hero-media-caption span {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-warm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .doc-chips {
@@ -267,292 +280,389 @@
     }
 
     .doc-chip {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-dark);
-      background-color: var(--bg-page);
-      border: 1px solid var(--line-accent);
+      background-color: #fbf7ee;
+      border: 1px solid var(--line-gold);
       border-radius: 999px;
       padding: 4px 10px;
-      letter-spacing: 0.01em;
     }
 
     .doc-chip strong {
-      color: var(--accent);
+      color: var(--gold-dark);
       font-weight: 700;
     }
 
-    /* Grade de especialidades */
+    /* Soluções Empresariais & Diagnóstico 360 */
+    .diag-box {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .diag-box .eyebrow {
+      background-color: rgba(223, 176, 70, 0.16);
+      color: var(--gold-bright);
+      border-color: rgba(223, 176, 70, 0.35);
+    }
+
+    .diag-box h3 {
+      color: #ffffff;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .diag-box p {
+      color: #d6dae2;
+      font-size: 0.95rem;
+    }
+
+    .diag-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: #f3f4f6;
+    }
+
+    .diag-list li::before {
+      content: "▪ ";
+      color: var(--gold-bright);
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
-    .diag-banner {
-      background-color: var(--bg-card);
-      border: 1px solid var(--line-accent);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 24px 26px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .diag-banner h3 {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
-    }
-
-    .diag-banner p {
-      font-size: 0.94rem;
-      color: var(--ink-body);
-    }
-
-    .diag-points {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.89rem;
-      color: var(--ink-dark);
-    }
-
-    .diag-points li::before {
-      content: "• ";
-      color: var(--accent);
-      font-weight: 700;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: var(--shadow);
     }
 
-    .card-top-bar {
-      width: 36px;
-      height: 3px;
-      background-color: var(--accent);
-      border-radius: 99px;
-      margin-bottom: 16px;
-    }
-
-    .card-top-bar.warm {
-      background-color: var(--accent-warm);
-    }
-
     .card h3 {
-      font-size: 1.45rem;
+      font-size: 1.22rem;
       margin-bottom: 10px;
     }
 
     .card p {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--ink-body);
     }
 
-    /* Planos */
-    .plan-card {
+    /* Auditoria específica */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .audit-card {
       background-color: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-gold);
       border-radius: 12px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 24px;
       box-shadow: var(--shadow);
     }
 
-    .plan-card.highlight {
-      border-color: var(--accent);
-      box-shadow: 0 14px 34px rgba(15, 92, 76, 0.11);
-    }
-
-    .plan-label {
-      font-size: 0.75rem;
+    .audit-card .step {
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
       display: block;
+      margin-bottom: 8px;
     }
 
-    .plan-card h3 {
-      font-size: 1.55rem;
+    .audit-card h3 {
+      font-size: 1.2rem;
       margin-bottom: 10px;
     }
 
-    .price {
-      font-size: 1.8rem;
+    .audit-card p {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+    }
+
+    /* Planos separados */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .plan-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--ink-dark);
       margin-bottom: 6px;
     }
 
-    .price span {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-body);
-    }
-
     .plan-note {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--accent-warm);
+      color: var(--gold-dark);
       margin-bottom: 16px;
     }
 
-    .plan-card p {
-      font-size: 0.92rem;
-      color: var(--ink-body);
-      margin-bottom: 22px;
-    }
-
-    /* Documentação + Quem conduz */
-    .split-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .doc-list {
+    .plan-items {
       list-style: none;
       display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .doc-list li {
-      padding: 10px 14px;
-      background-color: var(--bg-page);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
+      gap: 8px;
       font-size: 0.91rem;
-      color: var(--ink-dark);
+      color: var(--ink-body);
+      margin-bottom: 20px;
     }
 
-    .about-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 26px;
+    .plan-items li::before {
+      content: "• ";
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    /* Espaço de Serviços Avulsos / Guias como botões */
+    .avulsos-box {
+      margin-top: 28px;
+      background-color: #fbf7ee;
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 28px;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 22px;
-      align-items: center;
     }
 
-    .about-box img {
-      width: 140px;
-      height: 175px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-
-    .about-box h3 {
-      font-size: 1.45rem;
+    .avulsos-box h3 {
+      font-size: 1.32rem;
       margin-bottom: 8px;
     }
 
-    .about-box p {
-      font-size: 0.92rem;
+    .avulsos-box p {
+      font-size: 0.93rem;
+      color: var(--ink-body);
+      margin-bottom: 18px;
+    }
+
+    .guias-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .guia-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background-color: var(--bg-card);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--gold);
+      transition: all 0.2s ease;
+    }
+
+    .guia-btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* Alcance Brasil + Amanda */
+    .reach-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .map-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .map-card svg {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 12px;
+    }
+
+    .map-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .map-card span {
+      font-size: 0.85rem;
       color: var(--ink-body);
     }
 
-    /* Formulário direto para WhatsApp */
-    .form-wrap {
+    .about-card {
       background-color: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 32px;
+      padding: 28px;
       box-shadow: var(--shadow);
-      max-width: 780px;
-    }
-
-    .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      align-items: center;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .about-card img {
+      width: 160px;
+      height: 200px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 1px solid var(--line-gold);
     }
 
-    .field.full {
-      grid-column: 1 / -1;
+    .about-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 10px;
     }
 
-    label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink-dark);
+    .about-card p {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      margin-bottom: 10px;
     }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.93rem;
-      color: var(--ink-dark);
-      background-color: var(--bg-page);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+    /* Formulário de marcação rápida para WhatsApp */
+    .quick-form {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      max-width: 820px;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background-color: #ffffff;
+    .choice-group {
+      margin-bottom: 22px;
     }
 
-    textarea {
-      min-height: 105px;
-      resize: vertical;
+    .choice-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+      display: block;
     }
 
-    .form-footer {
-      margin-top: 20px;
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option-pill {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--bg-page);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
     }
 
-    .form-hint {
-      font-size: 0.82rem;
-      color: var(--ink-body);
+    .option-pill:hover {
+      border-color: var(--gold);
+      background-color: #fbf7ee;
+    }
+
+    .option-pill input {
+      accent-color: var(--gold-dark);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
     }
 
     footer {
-      padding: 30px 0;
+      background-color: var(--bg-dark);
+      color: #d6dae2;
+      padding: 32px 0;
       text-align: center;
-      font-size: 0.86rem;
-      color: var(--ink-body);
-      background-color: var(--bg-card);
+      font-size: 0.88rem;
     }
 
-    @media (max-width: 900px) {
+    footer strong {
+      color: var(--gold-bright);
+    }
+
+    footer .office-note {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #a9b0bc;
+    }
+
+    @media (max-width: 920px) {
       .hero-grid,
+      .diag-box,
       .grid-3,
-      .split-2,
-      .diag-banner {
+      .audit-grid,
+      .plans-grid,
+      .reach-grid {
         grid-template-columns: 1fr;
       }
 
@@ -561,15 +671,15 @@
       }
     }
 
-    @media (max-width: 600px) {
-      .form-grid,
-      .about-box {
+    @media (max-width: 640px) {
+      .options-grid,
+      .about-card {
         grid-template-columns: 1fr;
       }
 
-      .about-box img {
+      .about-card img {
         width: 100%;
-        height: 240px;
+        height: 250px;
       }
 
       .nav-row {
@@ -584,14 +694,18 @@
   <header>
     <div class="container nav-row">
       <a href="#topo" class="brand">
-        <span class="brand-name">AG Análise e Gestão</span>
-        <span class="brand-tag">Jacobina &bull; BA</span>
+        <img src="Logo Preta.jpeg" alt="Logotipo AG Análise e Gestão" />
+        <span>
+          <span class="brand-title">AG Análise e Gestão</span>
+          <span class="brand-sub">Soluções Empresariais</span>
+        </span>
       </a>
-      <nav aria-label="Navegação">
-        <a href="#atuacao">Atuação</a>
-        <a href="#planos">Planos</a>
-        <a href="#documentos">Documentos</a>
-        <a href="#solicitar">Solicitar</a>
+      <nav aria-label="Navegação principal">
+        <a href="#solucoes">Soluções Empresariais</a>
+        <a href="#auditoria">Auditoria</a>
+        <a href="#planos">Planos e Avulsos</a>
+        <a href="#sobre">Quem Conduz</a>
+        <a href="#marcar">Marcar no WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -600,29 +714,29 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Jacobina, BA &bull; Clareza operacional e financeira</span>
-          <h1>Gestão, auditoria e regularização com <em>precisão no dia a dia</em>.</h1>
+          <span class="eyebrow">Soluções Empresariais</span>
+          <h1>Gestão, auditoria e regularização com <span>clareza estratégica</span></h1>
           <p>
-            Em Jacobina — BA, acompanhamos empresas, negócios em expansão, MEI Caminhoneiro e
-            demandas de regularização com leitura objetiva de números, análise de fluxo de caixa,
-            organização cadastral e conferência de rotina.
+            Atendimento para Jacobina, região e todo o Brasil, unindo análise de fluxo de caixa,
+            Diagnóstico 360 AG, auditoria, regularização, abertura de CNPJ MEI Caminhoneiro e
+            emissão ou encerramento de documentos fiscais e operacionais.
           </p>
           <div class="hero-cta">
-            <a href="#solicitar" class="btn btn-primary">Enviar solicitação no WhatsApp</a>
-            <a href="#planos" class="btn btn-ghost">Ver planos</a>
+            <a href="#marcar" class="btn btn-gold">Marcar atendimento no WhatsApp</a>
+            <a href="#planos" class="btn btn-outline">Ver planos e avulsos</a>
           </div>
         </div>
 
         <div class="hero-media">
           <img
             src="prancheta-carregamento.jpeg"
-            alt="Prancheta com conferência de carregamento e checklist operacional"
+            alt="Prancheta com conferência de carregamento e despacho de carga"
           />
           <div class="hero-media-caption">
-            <strong>Conferência de carregamento e registros</strong>
-            <span>Checklist prático</span>
+            <strong>Despacho de carga e conferência</strong>
+            <span>Emissão e encerramento</span>
           </div>
-          <div class="doc-chips" aria-label="Guias e documentos de despacho e carga">
+          <div class="doc-chips" aria-label="Guias e documentos">
             <span class="doc-chip"><strong>NF-e</strong></span>
             <span class="doc-chip"><strong>NFS-e</strong></span>
             <span class="doc-chip"><strong>CIOT</strong></span>
@@ -634,56 +748,123 @@
       </div>
     </section>
 
-    <section id="atuacao">
+    <section id="solucoes">
       <div class="container">
-        <span class="eyebrow">Frentes de atuação</span>
-        <h2 class="section-title">Onde atuamos com foco</h2>
+        <span class="eyebrow">Soluções Empresariais</span>
+        <h2 class="section-title">Serviços para cada necessidade do negócio</h2>
         <p class="section-sub">
-          Organização de processos, correção de pendências e acompanhamento contínuo em Jacobina, BA e região.
+          Do Diagnóstico 360 AG à abertura, regularização e emissão de documentos, cada etapa é
+          conduzida com organização e foco na resolução.
         </p>
 
-        <div class="diag-banner">
+        <div class="diag-box">
           <div>
-            <span class="eyebrow">Avaliação abrangente</span>
-            <h3>Diagnóstico 360</h3>
+            <span class="eyebrow">Diagnóstico 360 AG</span>
+            <h3>Diagnóstico 360 AG</h3>
             <p>
-              Análise completa de tudo o que a empresa está passando no momento — da gestão financeira
-              à gestão comercial — ouvindo de perto as dores do cliente para apresentar estratégias
-              resolutivas e aplicáveis.
+              Diagnóstico 360 AG — Análise completa da empresa para identificar pontos fortes,
+              gargalos, riscos e oportunidades, proporcionando uma visão clara do negócio, para
+              apresentar estratégias resolutivas na tomada de decisão, da gestão financeira à gestão
+              comercial.
             </p>
           </div>
-          <ul class="diag-points">
-            <li>Visão integrada da gestão financeira à gestão comercial</li>
-            <li>Leitura real das dores e gargalos atuais do negócio</li>
-            <li>Estratégias resolutivas direcionadas à prática</li>
+          <ul class="diag-list">
+            <li>Gestão financeira e análise de fluxo de caixa</li>
+            <li>Gestão comercial, vendas, margens e rotina</li>
+            <li>Pontos fortes, gargalos, riscos e oportunidades</li>
+            <li>Estratégias resolutivas para tomada de decisão</li>
           </ul>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-top-bar"></div>
-            <h3>Gestão e Auditoria</h3>
+            <h3>Emissão de NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e</h3>
             <p>
-              Análise de fluxo de caixa, conferência de lançamentos e revisão de rotinas internas para
-              apoiar decisões seguras em empresas ME e EPP.
+              Emissão e conferência de NF-e, NFS-e, CIOT, CT-e, DAE e emissão até a finalização do
+              MDF-e, evitando pendências em aberto e falhas na operação.
             </p>
           </article>
 
           <article class="card">
-            <div class="card-top-bar warm"></div>
-            <h3>Regularizações e Guias Avulsas</h3>
+            <h3>Abertura de CNPJ MEI Caminhoneiro</h3>
             <p>
-              Levantamento de pendências cadastrais, organização documental e emissão ou regularização
-              de guias avulsas conforme a necessidade pontual.
+              Abertura estruturada do CNPJ MEI Caminhoneiro com orientação inicial correta sobre a
+              categoria de transporte, enquadramento e deveres da atividade.
             </p>
           </article>
 
           <article class="card">
-            <div class="card-top-bar"></div>
-            <h3>MEI e MEI Caminhoneiro</h3>
+            <h3>Regularização MEI Caminhoneiro</h3>
             <p>
-              Acompanhamento mensal, suporte voltado à rotina de transporte e conferência de
-              carregamentos para manter a operação em dia.
+              Levantamento e regularização de pendências, guias, encerramento de documentos e
+              organização cadastral do MEI Caminhoneiro para rodar com tranquilidade.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Gestão e Fluxo de Caixa</h3>
+            <p>
+              Organização financeira com análise de fluxo de caixa, controle de entradas e saídas,
+              acompanhamento de rotinas e apoio à tomada de decisão.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Auditoria Empresarial</h3>
+            <p>
+              Verificação minuciosa de registros, lançamentos, documentos e processos para apontar
+              inconsistências, riscos e melhorias reais.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Soluções Empresariais Sob Medida</h3>
+            <p>
+              Acompanhamento recorrente ou avulso para negócios em Jacobina, região e todo o Brasil,
+              adequando o suporte ao momento da empresa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="auditoria">
+      <div class="container">
+        <span class="eyebrow">Auditoria</span>
+        <h2 class="section-title">Como funciona a auditoria na AG Análise e Gestão</h2>
+        <p class="section-sub">
+          A auditoria examina o que está acontecendo na prática dentro da empresa para dar segurança
+          antes que pequenos erros virem prejuízo maior.
+        </p>
+
+        <div class="audit-grid">
+          <article class="audit-card">
+            <span class="step">01 &bull; Onde olhamos</span>
+            <h3>Fluxo de Caixa, Registros e Documentos</h3>
+            <p>
+              Olhamos para a análise de fluxo de caixa, lançamentos financeiros, guias, notas e
+              documentos emitidos ou encerrados (como NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e), além
+              dos processos de rotina.
+            </p>
+          </article>
+
+          <article class="audit-card">
+            <span class="step">02 &bull; O que buscamos</span>
+            <h3>Inconsistências, Gargalos e Riscos</h3>
+            <p>
+              Buscamos divergências entre o que foi registrado e o que ocorreu de fato, pendências
+              não encerradas, falhas de conferência, gargalos operacionais e riscos financeiros ou
+              cadastrais.
+            </p>
+          </article>
+
+          <article class="audit-card">
+            <span class="step">03 &bull; Como funciona</span>
+            <h3>Levantamento, Apontamento e Correção</h3>
+            <p>
+              Levantamos os dados do período, conferimos item por item, apresentamos um panorama
+              claro do que foi encontrado e definimos as correções e rotinas de controle para o dia
+              a dia.
             </p>
           </article>
         </div>
@@ -692,143 +873,182 @@
 
     <section id="planos">
       <div class="container">
-        <span class="eyebrow">Acompanhamento mensal</span>
-        <h2 class="section-title">Planos transparentes</h2>
+        <span class="eyebrow">Planos e Avulsos</span>
+        <h2 class="section-title">Planos separados e serviços avulsos</h2>
         <p class="section-sub">
-          Planos mensais para acompanhamento contínuo ou atendimento avulso enviado diretamente pelo formulário.
+          Veja o que é feito em cada modalidade de acompanhamento ou clique direto na guia avulsa
+          desejada para falar no WhatsApp.
         </p>
 
-        <div class="grid-3">
-          <article class="plan-card highlight">
+        <div class="plans-grid">
+          <article class="plan-card">
             <div>
-              <span class="plan-label">Mensal &bull; MEI e Caminhoneiro</span>
-              <h3>Plano MEI</h3>
-              <div class="price">R$ 250,00 <span>/ mês</span></div>
-              <div class="plan-note">Valor da guia DAS cobrado à parte.</div>
-              <p>
-                Acompanhamento mensal do MEI, suporte ao MEI Caminhoneiro, orientações de rotina e
-                conferência operacional.
-              </p>
+              <span class="plan-tag">Plano 01</span>
+              <h3>Você MEI</h3>
+              <div class="plan-price">Conforme tabela acordada</div>
+              <div class="plan-note">Guia DAS cobrada à parte.</div>
+              <ul class="plan-items">
+                <li>Acompanhamento mensal do MEI</li>
+                <li>Emissão mensal da guia DAS (valor da guia à parte)</li>
+                <li>Orientações sobre obrigações e organização do cadastro</li>
+                <li>Suporte para rotinas e demandas do dia a dia</li>
+              </ul>
             </div>
-            <a href="#solicitar" data-servico="Plano MEI (R$ 250,00/mês + DAS à parte)" class="btn btn-primary selecionar-servico">
-              Solicitar Plano MEI
-            </a>
+            <a href="#marcar" data-marcar="Plano: Você MEI" class="btn btn-outline marcar-atalho">Selecionar Você MEI</a>
           </article>
 
           <article class="plan-card">
             <div>
-              <span class="plan-label">Mensal &bull; Microempresa</span>
-              <h3>Plano ME</h3>
-              <div class="price">R$ 350,00 <span>/ mês</span></div>
-              <div class="plan-note">Rotina e conferência mensal para ME.</div>
-              <p>
-                Acompanhamento contínuo de movimentação, conferência de rotina e prevenção de pendências
-                no dia a dia da empresa.
-              </p>
+              <span class="plan-tag">Plano 02</span>
+              <h3>MEI Caminhoneiro</h3>
+              <div class="plan-price">Conforme tabela acordada</div>
+              <div class="plan-note">Foco na rotina do transportador autônomo.</div>
+              <ul class="plan-items">
+                <li>Acompanhamento mensal voltado ao MEI Caminhoneiro</li>
+                <li>Conferência de carregamento e despacho de carga</li>
+                <li>Apoio na emissão e encerramento de documentos e guias da rotina</li>
+                <li>Regularização e orientação para manter o cadastro em dia</li>
+              </ul>
             </div>
-            <a href="#solicitar" data-servico="Plano ME (R$ 350,00/mês)" class="btn btn-ghost selecionar-servico">
-              Solicitar Plano ME
-            </a>
+            <a href="#marcar" data-marcar="Plano: MEI Caminhoneiro" class="btn btn-outline marcar-atalho">Selecionar MEI Caminhoneiro</a>
           </article>
 
           <article class="plan-card">
             <div>
-              <span class="plan-label">Sob medida &bull; Empresa de Pequeno Porte</span>
-              <h3>Plano EPP</h3>
-              <div class="price">A partir de R$ 550,00 <span>/ mês</span></div>
-              <div class="plan-note">Escopo ajustado ao volume da operação.</div>
-              <p>
-                Análise de fluxo de caixa, auditoria de processos e suporte contínuo para operações
-                com maior volume e complexidade.
-              </p>
+              <span class="plan-tag">Plano 03</span>
+              <h3>ME</h3>
+              <div class="plan-price">Valor a combinar</div>
+              <div class="plan-note">O valor varia conforme a empresa tenha ou não contador.</div>
+              <ul class="plan-items">
+                <li>Acompanhamento mensal estruturado para Microempresa</li>
+                <li>Análise de fluxo de caixa e conferência de rotinas</li>
+                <li>Alinhamento de escopo se a empresa já possuir contador ou não</li>
+                <li>Apoio na prevenção de pendências e organização operacional</li>
+              </ul>
             </div>
-            <a href="#solicitar" data-servico="Plano EPP (a partir de R$ 550,00/mês)" class="btn btn-ghost selecionar-servico">
-              Solicitar Plano EPP
-            </a>
+            <a href="#marcar" data-marcar="Plano: ME (a combinar conforme contador)" class="btn btn-outline marcar-atalho">Selecionar Plano ME</a>
+          </article>
+
+          <article class="plan-card">
+            <div>
+              <span class="plan-tag">Plano 04</span>
+              <h3>EPP</h3>
+              <div class="plan-price">Valor a combinar</div>
+              <div class="plan-note">O valor varia conforme a empresa tenha ou não contador.</div>
+              <ul class="plan-items">
+                <li>Acompanhamento para Empresa de Pequeno Porte</li>
+                <li>Análise de fluxo de caixa, indicadores e processos</li>
+                <li>Definição de valor considerando se há ou não contador atuante</li>
+                <li>Suporte contínuo para decisões financeiras e comerciais</li>
+              </ul>
+            </div>
+            <a href="#marcar" data-marcar="Plano: EPP (a combinar conforme contador)" class="btn btn-outline marcar-atalho">Selecionar Plano EPP</a>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="documentos">
-      <div class="container split-2">
-        <div class="card">
-          <span class="eyebrow">Checklist inicial</span>
-          <h3>Documentos para iniciar ou regularizar</h3>
+        <div class="avulsos-box">
+          <span class="eyebrow">Serviços Avulsos &bull; Guias</span>
+          <h3>Solicitação avulsa de guias e documentos</h3>
           <p>
-            Ter estes itens em mãos agiliza a análise inicial, a conferência cadastral e a emissão de guias:
+            Precisa de uma guia ou emissão/encerramento pontual sem plano mensal? Clique na opção
+            abaixo para abrir direto no WhatsApp (74) 99903-9274:
           </p>
-          <ul class="doc-list">
-            <li>Documento de identidade (RG ou CNH) e CPF do responsável</li>
-            <li>Comprovante de endereço atualizado</li>
-            <li>Número do CNPJ e dados de acesso / senha do portal (quando aplicável)</li>
-            <li>Guias, comprovantes de pagamento ou extratos recentes</li>
-            <li>Comprovantes, romaneios ou registros de carregamento (para transporte/MEI Caminhoneiro)</li>
-            <li>Relação de pendências, notificações ou demandas avulsas a regularizar</li>
-          </ul>
-        </div>
-
-        <div class="about-box">
-          <img src="amanda-ag.png" alt="Amanda, responsável pela AG Análise e Gestão em Jacobina, BA" />
-          <div>
-            <span class="eyebrow">Condução &bull; Jacobina, BA</span>
-            <h3>Amanda</h3>
-            <p>
-              Atendimento direto em Jacobina — BA, sem rodeios e atento aos detalhes que afetam a
-              regularidade, a análise de fluxo de caixa e a clareza do negócio — seja em planos
-              mensais, Diagnóstico 360, regularizações ou guias avulsas.
-            </p>
+          <div class="guias-btns">
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NF-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20NFS-e." target="_blank" rel="noopener noreferrer" class="guia-btn">NFS-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CIOT." target="_blank" rel="noopener noreferrer" class="guia-btn">CIOT</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20CT-e." target="_blank" rel="noopener noreferrer" class="guia-btn">CT-e</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20DAE." target="_blank" rel="noopener noreferrer" class="guia-btn">DAE</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20emiss%C3%A3o%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Emissão</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20servi%C3%A7o%20avulso%3A%20encerramento%20de%20MDF-e." target="_blank" rel="noopener noreferrer" class="guia-btn">MDF-e — Encerramento</a>
+            <a href="https://wa.me/5574999039274?text=Ol%C3%A1%2C%20Amanda!%20Gostaria%20de%20solicitar%20guia%20avulsa%20DAS." target="_blank" rel="noopener noreferrer" class="guia-btn">Guia DAS Avulsa</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="solicitar">
+    <section id="sobre">
       <div class="container">
-        <span class="eyebrow">Atendimento direto &bull; Jacobina, BA</span>
-        <h2 class="section-title">Envie sua solicitação para o WhatsApp</h2>
+        <span class="eyebrow">Alcance e Condução</span>
+        <h2 class="section-title">Atendimento para Jacobina, região e todo o Brasil</h2>
+
+        <div class="reach-grid">
+          <div class="map-card">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Mapa estilizado do Brasil">
+              <path
+                fill="#eef4f2"
+                stroke="#c8962e"
+                stroke-width="2.5"
+                d="M78,18 L112,24 L132,38 L158,42 L176,62 L168,84 L182,102 L166,124 L148,136 L132,162 L114,182 L96,174 L88,150 L66,136 L52,118 L28,108 L22,86 L42,66 L54,42 Z"
+              />
+              <circle cx="136" cy="96" r="7" fill="#c8962e" />
+              <circle cx="136" cy="96" r="13" fill="none" stroke="#9a6e17" stroke-width="1.8" />
+            </svg>
+            <strong>Jacobina, região e todo o Brasil</strong>
+            <span>Suporte presencial e remoto para empresas e motoristas em todo o país.</span>
+          </div>
+
+          <div class="about-card">
+            <img src="amanda-ag.png" alt="Amanda Gomes de Castro, AG Análise e Gestão" />
+            <div>
+              <span class="eyebrow">Quem conduz</span>
+              <h3>Amanda Gomes de Castro</h3>
+              <p>
+                Amanda Gomes de Castro, natural de Jacobina Bahia, formada em administração e gestão
+                comercial.
+              </p>
+              <p>
+                Conduz a AG Análise e Gestão com proximidade, clareza e foco em soluções práticas —
+                do Diagnóstico 360 AG e auditoria ao acompanhamento de planos e rotinas do MEI
+                Caminhoneiro e empresas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marcar">
+      <div class="container">
+        <span class="eyebrow">Seleção rápida</span>
+        <h2 class="section-title">Marque o que você precisa e envie no WhatsApp</h2>
         <p class="section-sub">
-          Informe o tipo de serviço ou especifique se precisa de <strong>guias avulsas</strong>. A mensagem
-          já abre formatada para o WhatsApp (74) 99903-9274.
+          Basta marcar as opções abaixo e clicar em enviar para abrir a conversa já preenchida no
+          WhatsApp (74) 99903-9274.
         </p>
 
-        <form id="form-whatsapp" class="form-wrap">
-          <div class="form-grid">
-            <div class="field">
-              <label for="nome">Seu nome</label>
-              <input type="text" id="nome" name="nome" placeholder="Ex.: João Silva" required />
-            </div>
-
-            <div class="field">
-              <label for="tipo-atendimento">Tipo de serviço ou guias avulsas</label>
-              <select id="tipo-atendimento" name="tipo-atendimento" required>
-                <option value="Guias avulsas (especificar abaixo)">Guias avulsas (especificar abaixo)</option>
-                <option value="Diagnóstico 360 (financeiro, comercial e estratégias resolutivas)">Diagnóstico 360 (financeiro, comercial e estratégias resolutivas)</option>
-                <option value="NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)">NF-e, NFS-e, CIOT, CT-e, DAE e MDF-e (emissão e encerramento)</option>
-                <option value="Plano MEI (R$ 250,00/mês + DAS à parte)">Plano MEI — R$ 250,00/mês (DAS à parte)</option>
-                <option value="Plano ME (R$ 350,00/mês)">Plano ME — R$ 350,00/mês</option>
-                <option value="Plano EPP (a partir de R$ 550,00/mês)">Plano EPP — A partir de R$ 550,00/mês</option>
-                <option value="Regularização cadastral / pendências">Regularização cadastral / pendências</option>
-                <option value="MEI Caminhoneiro e conferência de carregamento">MEI Caminhoneiro e conferência de carregamento</option>
-                <option value="Gestão empresarial, fluxo de caixa e auditoria">Gestão empresarial, fluxo de caixa e auditoria</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <label for="detalhes-guias">Detalhes do serviço, guias avulsas e documentos disponíveis</label>
-              <textarea
-                id="detalhes-guias"
-                name="detalhes-guias"
-                placeholder="Ex.: Preciso de Diagnóstico 360 / emissão ou encerramento de MDF-e, CIOT, CT-e, NF-e, NFS-e ou DAE / guias avulsas / regularização."
-                required
-              ></textarea>
+        <form id="form-rapido" class="quick-form">
+          <div class="choice-group">
+            <span class="choice-title">Planos</span>
+            <div class="options-grid">
+              <label class="option-pill"><input type="checkbox" value="Plano: Você MEI (DAS à parte)" /><span>Você MEI</span></label>
+              <label class="option-pill"><input type="checkbox" value="Plano: MEI Caminhoneiro" /><span>MEI Caminhoneiro</span></label>
+              <label class="option-pill"><input type="checkbox" value="Plano: ME (valor a combinar conforme contador)" /><span>ME (valor a combinar)</span></label>
+              <label class="option-pill"><input type="checkbox" value="Plano: EPP (valor a combinar conforme contador)" /><span>EPP (valor a combinar)</span></label>
             </div>
           </div>
 
-          <div class="form-footer">
-            <span class="form-hint">Jacobina, BA &bull; Envia direto para WhatsApp (74) 99903-9274</span>
-            <button type="submit" class="btn btn-primary">Abrir no WhatsApp</button>
+          <div class="choice-group">
+            <span class="choice-title">Soluções, Auditoria e Serviços Avulsos</span>
+            <div class="options-grid">
+              <label class="option-pill"><input type="checkbox" value="Diagnóstico 360 AG" /><span>Diagnóstico 360 AG</span></label>
+              <label class="option-pill"><input type="checkbox" value="Auditoria Empresarial" /><span>Auditoria Empresarial</span></label>
+              <label class="option-pill"><input type="checkbox" value="Análise de Fluxo de Caixa" /><span>Análise de Fluxo de Caixa</span></label>
+              <label class="option-pill"><input type="checkbox" value="Abertura de CNPJ MEI Caminhoneiro" /><span>Abertura de CNPJ MEI Caminhoneiro</span></label>
+              <label class="option-pill"><input type="checkbox" value="Regularização MEI Caminhoneiro" /><span>Regularização MEI Caminhoneiro</span></label>
+              <label class="option-pill"><input type="checkbox" value="Guias e Documentos Avulsos (NF-e / NFS-e / CIOT / CT-e / DAE / MDF-e)" /><span>Guias e Documentos Avulsos</span></label>
+            </div>
           </div>
+
+          <div class="choice-group">
+            <span class="choice-title">Situação de Contador (para ME e EPP)</span>
+            <div class="options-grid">
+              <label class="option-pill"><input type="checkbox" value="Empresa possui contador" /><span>Possui contador</span></label>
+              <label class="option-pill"><input type="checkbox" value="Empresa não possui contador" /><span>Não possui contador</span></label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold">Enviar seleção para o WhatsApp</button>
         </form>
       </div>
     </section>
@@ -836,43 +1056,42 @@
 
   <footer>
     <div class="container">
-      AG Análise e Gestão &bull; Jacobina, BA &bull; WhatsApp (74) 99903-9274 &bull; @ag_analise_gestao
+      <strong>AG Análise e Gestão</strong> &bull; Soluções Empresariais &bull; WhatsApp (74) 99903-9274 &bull; @ag_analise_gestao
+      <div class="office-note">
+        Escritório localizado em Jacobina, BA &bull; Atendimento para Jacobina, região e todo o Brasil.
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const form = document.getElementById('form-whatsapp');
-      const selectServico = document.getElementById('tipo-atendimento');
-      const botoesPlano = document.querySelectorAll('.selecionar-servico');
+      const form = document.getElementById('form-rapido');
+      const checkboxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+      const atalhos = document.querySelectorAll('.marcar-atalho');
 
-      botoesPlano.forEach(function (botao) {
-        botao.addEventListener('click', function () {
-          const valor = botao.getAttribute('data-servico');
-          if (!valor) return;
-          for (let i = 0; i < selectServico.options.length; i++) {
-            if (selectServico.options[i].value === valor) {
-              selectServico.selectedIndex = i;
-              break;
+      atalhos.forEach(function (link) {
+        link.addEventListener('click', function () {
+          const alvo = link.getAttribute('data-marcar');
+          if (!alvo) return;
+          checkboxes.forEach(function (box) {
+            if (box.value.indexOf(alvo.replace('Plano: ', '')) !== -1) {
+              box.checked = true;
             }
-          }
+          });
         });
       });
 
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-        const nome = document.getElementById('nome').value.trim();
-        const servico = selectServico.value;
-        const detalhes = document.getElementById('detalhes-guias').value.trim();
+        const marcados = checkboxes
+          .filter(function (box) { return box.checked; })
+          .map(function (box) { return '• ' + box.value; });
 
-        const linhas = [
-          'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão (Jacobina, BA).',
-          nome ? 'Nome: ' + nome : '',
-          'Solicitação: ' + servico,
-          detalhes ? 'Detalhes / Guias avulsas / Documentos: ' + detalhes : ''
-        ].filter(Boolean);
+        const corpo = marcados.length
+          ? 'Olá, Amanda! Marquei as seguintes opções no site da AG Análise e Gestão:\n' + marcados.join('\n')
+          : 'Olá, Amanda! Gostaria de atendimento na AG Análise e Gestão.';
 
-        const url = 'https://wa.me/5574999039274?text=' + encodeURIComponent(linhas.join('\n'));
+        const url = 'https://wa.me/5574999039274?text=' + encodeURIComponent(corpo);
         window.open(url, '_blank', 'noopener,noreferrer');
       });
     })();
