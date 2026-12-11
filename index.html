@@ -580,27 +580,38 @@
       margin-bottom: 0;
     }
 
-    /* Seleção rápida em formato de botões */
+    /* Seleção rápida sofisticada */
     .quick-form {
       background-color: var(--bg-card);
       border: 1px solid var(--line-gold);
       border-radius: 14px;
-      padding: 30px;
+      padding: 28px 30px;
       box-shadow: var(--shadow);
       max-width: 860px;
     }
 
+    .quick-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
     .choice-group {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .choice-title {
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--gold-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: block;
     }
 
@@ -613,14 +624,15 @@
     .select-btn {
       width: 100%;
       text-align: left;
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
+      padding: 11px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
       background-color: var(--bg-page);
       color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -634,6 +646,14 @@
       background-color: var(--gold);
       border-color: var(--gold-dark);
       color: var(--bg-dark);
+      font-weight: 600;
+    }
+
+    .quick-submit {
+      margin-top: 6px;
+      padding: 11px 20px;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
     }
 
     footer {
@@ -703,7 +723,7 @@
         <a href="#auditoria">Auditoria</a>
         <a href="#planos">Planos e Avulsos</a>
         <a href="#sobre">Quem Conduz</a>
-        <a href="#marcar">Selção rapida</a>
+        <a href="#marcar">Seleção rápida</a>
       </nav>
     </div>
   </header>
@@ -720,7 +740,7 @@
             emissão ou encerramento de documentos fiscais e operacionais.
           </p>
           <div class="hero-cta">
-            <a href="#marcar" class="btn btn-gold">Selção rapida ... o que vc precisa?</a>
+            <a href="#marcar" class="btn btn-gold">O que você precisa?</a>
             <a href="#planos" class="btn btn-outline">Planos e avulsos</a>
           </div>
         </div>
@@ -1016,10 +1036,10 @@
 
     <section id="marcar">
       <div class="container">
-        <span class="eyebrow">Atendimento direto</span>
-        <h2 class="section-title">Selção rapida ... o que vc precisa?</h2>
-
+        <span class="eyebrow">Seleção rápida</span>
         <form id="form-botoes" class="quick-form">
+          <div class="quick-heading">O que você precisa?</div>
+
           <div class="choice-group">
             <span class="choice-title">Planos</span>
             <div class="buttons-grid">
@@ -1050,7 +1070,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-gold">Enviar seleção no WhatsApp</button>
+          <button type="submit" class="btn btn-gold quick-submit">Enviar seleção no WhatsApp</button>
         </form>
       </div>
     </section>
